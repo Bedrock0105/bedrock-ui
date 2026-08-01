@@ -56,7 +56,7 @@
   /** 非对话类型的厂商支持提示（仅 UI，不限制提交） */
   const MODEL_TYPE_PLATFORM_TIPS: Record<string, string> = {
     IMAGE: 'OpenAI、Azure OpenAI、智谱、通义千问、硅基流动、火山方舟、xAI、千帆',
-    SPEECH: 'OpenAI、通义千问、硅基流动、火山方舟',
+    SPEECH: 'OpenAI、通义千问、硅基流动',
     EMBEDDING:
       'OpenAI、Azure OpenAI、智谱、通义千问、MiniMax、Mistral、Ollama、Gemini、百川、Cohere、混元、硅基流动、火山方舟、千帆'
   }

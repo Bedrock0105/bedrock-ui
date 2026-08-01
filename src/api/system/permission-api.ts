@@ -3,14 +3,16 @@ import request from '@/utils/http'
 export function fetchGetApiPermissionPage(params: Api.ApiPermission.ApiPermissionPageSearchParams) {
   return request.get<Api.ApiPermission.ApiPermissionPage>({
     url: '/bedrock-system/permission-api/page',
-    params
+    params,
+    crypto: true
   })
 }
 
 // 查询数据权限树列表列表
 export function fetchGetTreePermissionApi() {
   return request.get<Api.Common.TreeNode[]>({
-    url: '/bedrock-system/permission-api/tree-permission-api'
+    url: '/bedrock-system/permission-api/tree-permission-api',
+    crypto: true
   })
 }
 
@@ -18,14 +20,16 @@ export function fetchGetTreePermissionApi() {
 export function fetchPostApiPermissionRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-system/permission-api/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 // 详情
 export function fetchGetApiPermissiontDetail(id: string) {
   return request.get<Api.ApiPermission.ApiPermissionFormData>({
     url: '/bedrock-system/permission-api/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -33,13 +37,15 @@ export function fetchGetApiPermissiontDetail(id: string) {
 export function fetchPostApiPermissionSubmit(data: Api.ApiPermission.ApiPermissionFormData) {
   return request.post<null>({
     url: '/bedrock-system/permission-api/submit',
-    data
+    data,
+    crypto: true
   })
 }
 /**修改方法 */
 export function fetchPostApiPermissionEdit(data: Api.ApiPermission.ApiPermissionFormData) {
   return request.put<null>({
     url: '/bedrock-system/permission-api/edit',
-    data
+    data,
+    crypto: true
   })
 }

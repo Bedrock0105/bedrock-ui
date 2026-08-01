@@ -39,7 +39,7 @@ import globalConfig from './modules/globalConfig'
 const appConfig: SystemConfig = {
   // 系统信息
   systemInfo: {
-    name: 'Art Design Pro' // 系统名称
+    name: 'Bedrock' // 系统名称
   },
   // 系统主题
   systemThemeStyles: {

@@ -7,6 +7,7 @@ export function fetchPostEmailSend(
   return request.post<{ success: boolean; code: number; msg: string }>({
     url: '/bedrock-resource/email/send',
     data,
-    headers
+    headers,
+    crypto: true
   })
 }

@@ -6,7 +6,8 @@ export function fetchPostAiKnowledgeDocCreate(
 ) {
   return request.post<null>({
     url: '/bedrock-ai/ai-knowledge-doc/create',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -16,7 +17,8 @@ export function fetchPostAiKnowledgeDocSubmit(
 ) {
   return request.post<null>({
     url: '/bedrock-ai/ai-knowledge-doc/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -24,7 +26,8 @@ export function fetchPostAiKnowledgeDocSubmit(
 export function fetchPutAiKnowledgeDocEdit(data: { id: string; docTitle: string }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge-doc/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -32,7 +35,8 @@ export function fetchPutAiKnowledgeDocEdit(data: { id: string; docTitle: string 
 export function fetchDelAiKnowledgeDocRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-knowledge-doc/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -40,7 +44,8 @@ export function fetchDelAiKnowledgeDocRemove(id: string) {
 export function fetchGetAiKnowledgeDocDetail(id: string) {
   return request.get<Api.AiKnowledgeDocManage.AiKnowledgeDocDetail>({
     url: '/bedrock-ai/ai-knowledge-doc/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -50,7 +55,8 @@ export function fetchGetAiKnowledgeDocList(
 ) {
   return request.get<Api.AiKnowledgeDocManage.AiKnowledgeDocListItem[]>({
     url: '/bedrock-ai/ai-knowledge-doc/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -58,7 +64,8 @@ export function fetchGetAiKnowledgeDocList(
 export function fetchPutAiKnowledgeDocEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge-doc/enable-status',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -68,7 +75,8 @@ export function fetchPostAiKnowledgeDocSeparateDoc(
 ) {
   return request.post<Api.AiKnowledgeDocManage.SeparateDocumentItem[]>({
     url: '/bedrock-ai/ai-knowledge-doc/separate-doc',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -78,7 +86,8 @@ export function fetchPostAiKnowledgeDocSeparateDocs(
 ) {
   return request.post<Api.AiKnowledgeDocManage.SeparateDocumentItem[][]>({
     url: '/bedrock-ai/ai-knowledge-doc/separate-docs',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -88,6 +97,7 @@ export function fetchPostAiKnowledgeDocAgainSplit(
 ) {
   return request.post<null>({
     url: '/bedrock-ai/ai-knowledge-doc/again-split',
-    data
+    data,
+    crypto: true
   })
 }

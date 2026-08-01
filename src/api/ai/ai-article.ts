@@ -6,7 +6,8 @@ import request from '@/utils/http'
 export function fetchGetAiArticleRecordList() {
   return request.get<Api.AiChat.AiChatRecordListItem[]>({
     url: '/bedrock-ai/ai-chat-record/list',
-    params: { chatType: 'ARTICLE' }
+    params: { chatType: 'ARTICLE' },
+    crypto: true
   })
 }
 

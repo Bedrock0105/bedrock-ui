@@ -6,7 +6,8 @@ export function fetchGetAiRoleSelectList(
 ) {
   return request.get<Api.AiRoleManage.AiRoleListItem[]>({
     url: '/bedrock-ai/ai-role/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -14,7 +15,8 @@ export function fetchGetAiRoleSelectList(
 export function fetchGetAiRoleList(params: Api.AiRoleManage.AiRoleSearchPageParams) {
   return request.get<Api.AiRoleManage.AiRolePage>({
     url: '/bedrock-ai/ai-role/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -22,7 +24,8 @@ export function fetchGetAiRoleList(params: Api.AiRoleManage.AiRoleSearchPagePara
 export function fetchGetAiRoleDetail(id: string) {
   return request.get<Api.AiRoleManage.AiRoleFormData>({
     url: '/bedrock-ai/ai-role/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -30,7 +33,8 @@ export function fetchGetAiRoleDetail(id: string) {
 export function fetchPostAiRoleSubmit(data: Api.AiRoleManage.AiRoleFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-role/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -38,7 +42,8 @@ export function fetchPostAiRoleSubmit(data: Api.AiRoleManage.AiRoleFormData) {
 export function fetchPostAiRoleEdit(data: Api.AiRoleManage.AiRoleFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-role/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -46,7 +51,8 @@ export function fetchPostAiRoleEdit(data: Api.AiRoleManage.AiRoleFormData) {
 export function fetchPostAiRoleRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-role/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -54,6 +60,7 @@ export function fetchPostAiRoleRemove(id: string) {
 export function fetchPostAiRoleEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-role/enable-status',
-    params
+    params,
+    crypto: true
   })
 }

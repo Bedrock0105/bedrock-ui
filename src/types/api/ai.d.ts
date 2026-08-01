@@ -207,6 +207,43 @@ declare namespace Api {
     >
   }
 
+  /** 租户级 AI 客服配置（无列表单页；对齐后端 AiCsConfigDetailVO） */
+  namespace AiCsConfigManage {
+    interface AiCsConfigDetail {
+      id?: string
+      name?: string
+      avatar?: string
+      remark?: string
+      systemPrompt?: string
+      modelId?: string
+      modelName?: string
+      chatOptions?: Api.AiChat.AiChatOptions
+      /** 1=启用 0=禁用 */
+      status?: number
+      /** 浮窗/聊天：未启用或不完整配置为 false */
+      enabled?: boolean
+    }
+
+    interface AiCsConfigSaveForm {
+      id?: string
+      name: string
+      avatar?: string
+      remark?: string
+      systemPrompt?: string
+      modelId?: string
+      chatOptions?: Api.AiChat.AiChatOptions
+      status?: number
+    }
+
+    /** 客服流式发送（模型取自客服配置，前端可不传 modelId） */
+    interface AiCsSendParam {
+      /** 会话 id，为空则后端按客服配置新建 */
+      id?: string
+      content: string
+      attachments?: Api.AiChat.UserMessageAttachment[]
+    }
+  }
+
   /** AI 工具组 */
   namespace AiToolManage {
     /** AI 工具组下拉项 */

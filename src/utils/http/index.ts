@@ -9,6 +9,7 @@
  * - 请求失败自动重试（可配置）
  * - 统一的成功/错误消息提示
  * - 支持 GET/POST/PUT/DELETE 等常用方法
+ * - 可选 API 加解密（crypto: true，对齐后端 bedrock-common-crypto）
  *
  * @module utils/http
  * @author Art Design Pro Team
@@ -21,6 +22,13 @@ import AppConfig from '@/config'
 import { HttpError, handleError, showError, showSuccess } from './error'
 import { $t } from '@/locales'
 import { BaseResponse } from '@/types'
+import {
+  decryptPayload,
+  encryptPayload,
+  getCryptoParamName,
+  resolveCryptoOptions,
+  type CryptoRequestOptions
+} from '@/utils/crypto'
 
 /** 请求配置常量 */
 const REQUEST_TIMEOUT = 15000
@@ -39,10 +47,16 @@ let isUnauthorizedErrorShown = false
 let unauthorizedTimer: NodeJS.Timeout | null = null
 
 /** 扩展 AxiosRequestConfig */
-interface ExtendedAxiosRequestConfig extends AxiosRequestConfig {
+export interface ExtendedAxiosRequestConfig extends AxiosRequestConfig {
   showErrorMessage?: boolean
   showSuccessMessage?: boolean
   isLogin?: boolean
+  /**
+   * API 加解密开关（需 VITE_CRYPTO_ENABLED=true）
+   * - true：请求加密 + 响应解密
+   * - 对象：可分别控制 encryptRequest / decryptResponse
+   */
+  crypto?: boolean | CryptoRequestOptions
 }
 
 const { VITE_API_URL, VITE_WITH_CREDENTIALS } = import.meta.env
@@ -53,6 +67,21 @@ const axiosInstance = axios.create({
   baseURL: VITE_API_URL,
   withCredentials: VITE_WITH_CREDENTIALS === 'true',
   validateStatus: (status) => status >= 200 && status < 300,
+  transformRequest: [
+    function (data, headers) {
+      const contentType =
+        (headers?.get?.('Content-Type') ??
+          headers?.['Content-Type'] ??
+          headers?.['content-type'] ??
+          '') + ''
+      if (typeof data === 'string' && contentType.includes('application/json')) {
+        return data
+      }
+      const defaults = axios.defaults.transformRequest
+      const list = Array.isArray(defaults) ? defaults : defaults ? [defaults] : []
+      return list.reduce((acc, tr) => tr.call(this, acc, headers), data)
+    }
+  ],
   transformResponse: [
     (data, headers) => {
       const contentType = headers['content-type']
@@ -72,7 +101,8 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
     const userStore = useUserStore()
-    const { isLogin } = request as ExtendedAxiosRequestConfig
+    const extended = request as InternalAxiosRequestConfig & ExtendedAxiosRequestConfig
+    const { isLogin } = extended
     if (isLogin) {
       request.headers.set(HEADER_AUTHORIZATION, BASIC_AUTH_HEADER)
     } else {
@@ -106,6 +136,9 @@ axiosInstance.interceptors.request.use(
       }
     }
 
+    // API 加解密：在 body 序列化之后加密
+    applyRequestCrypto(extended)
+
     return request
   },
   (error) => {
@@ -116,9 +149,14 @@ axiosInstance.interceptors.request.use(
 
 /** 响应拦截器 */
 axiosInstance.interceptors.response.use(
-  (response: AxiosResponse<BaseResponse>) => {
-    const { code, msg } = response.data
-    if (code === ApiStatus.success) return response
+  (response: AxiosResponse) => {
+    // 密文响应先解密为 BaseResponse
+    const data = applyResponseCrypto(response)
+    const { code, msg } = data
+    if (code === ApiStatus.success) {
+      response.data = data
+      return response
+    }
     if (code === ApiStatus.unauthorized) handleUnauthorizedError(msg)
     throw createHttpError(msg || $t('httpMsg.requestFailed'), code)
   },
@@ -127,6 +165,48 @@ axiosInstance.interceptors.response.use(
     return Promise.reject(handleError(error))
   }
 )
+
+/**
+ * 按 crypto 配置加密请求 body / params
+ */
+function applyRequestCrypto(request: InternalAxiosRequestConfig & ExtendedAxiosRequestConfig) {
+  const options = resolveCryptoOptions(request.crypto)
+  if (!options?.encryptRequest) {
+    return
+  }
+
+  // body：JSON 字符串 → 密文
+  if (request.data && !(request.data instanceof FormData)) {
+    const plain = typeof request.data === 'string' ? request.data : JSON.stringify(request.data)
+    request.data = encryptPayload(plain)
+  }
+  // Query/Form：整包 params 加密到统一参数名
+  if (request.params && typeof request.params === 'object') {
+    const paramName = getCryptoParamName()
+    const plain = JSON.stringify(request.params)
+    request.params = { [paramName]: encryptPayload(plain) }
+  }
+}
+
+/**
+ * 按 crypto 配置解密响应；返回业务 BaseResponse
+ */
+function applyResponseCrypto(response: AxiosResponse): BaseResponse {
+  const config = response.config as ExtendedAxiosRequestConfig
+  const options = resolveCryptoOptions(config.crypto)
+  let data = response.data
+
+  if (options?.decryptResponse && typeof data === 'string') {
+    const plain = decryptPayload(data)
+    try {
+      data = JSON.parse(plain)
+    } catch {
+      throw createHttpError($t('httpMsg.requestFailed'), ApiStatus.error)
+    }
+  }
+
+  return data as BaseResponse
+}
 
 /** 统一创建HttpError */
 function createHttpError(message: string, code: number) {
@@ -198,19 +278,6 @@ function delay(ms: number) {
 
 /** 请求函数 */
 async function request<T = any>(config: ExtendedAxiosRequestConfig): Promise<T> {
-  // POST | PUT 参数自动填充
-  // if (
-  //   ['POST', 'PUT'].includes(config.method?.toUpperCase() || '') &&
-  //   config.params &&
-  //   !config.data
-  // ) {
-  //   config.data = config.params
-  //   config.params = undefined
-  // }
-  // if (['PUT'].includes(config.method?.toUpperCase() || '') && config.params && !config.data) {
-  //   config.data = config.params
-  //   config.params = undefined
-  // }
   try {
     const res = await axiosInstance.request<BaseResponse<T>>(config)
 

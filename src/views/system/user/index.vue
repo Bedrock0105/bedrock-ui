@@ -235,6 +235,7 @@
       type: 'error'
     }).then(async () => {
       await fetchPostAdminRemove(row.id)
+      getData()
       ElMessage.success('注销成功')
     })
   }

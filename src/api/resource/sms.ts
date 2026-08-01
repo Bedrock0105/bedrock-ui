@@ -7,6 +7,7 @@ export function fetchPostSmsSend(
   return request.post<{ success: boolean; code: number; msg: string }>({
     url: '/bedrock-resource/sms/send',
     data,
-    headers
+    headers,
+    crypto: true
   })
 }

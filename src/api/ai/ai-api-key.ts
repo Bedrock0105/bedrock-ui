@@ -4,7 +4,8 @@ import request from '@/utils/http'
 export function fetchGetAiApiKeyList(params: Api.AiApiKeyManage.AiApiKeySearchPageParams) {
   return request.get<Api.AiApiKeyManage.AiApiKeyPage>({
     url: '/bedrock-ai/ai-api-key/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -12,7 +13,8 @@ export function fetchGetAiApiKeyList(params: Api.AiApiKeyManage.AiApiKeySearchPa
 export function fetchGetAiApiKeyDetail(id: string) {
   return request.get<Api.AiApiKeyManage.AiApiKeyFormData>({
     url: '/bedrock-ai/ai-api-key/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -20,7 +22,8 @@ export function fetchGetAiApiKeyDetail(id: string) {
 export function fetchPostAiApiKeySubmit(data: Api.AiApiKeyManage.AiApiKeyFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-api-key/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -28,7 +31,8 @@ export function fetchPostAiApiKeySubmit(data: Api.AiApiKeyManage.AiApiKeyFormDat
 export function fetchPostAiApiKeyEdit(data: Api.AiApiKeyManage.AiApiKeyFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-api-key/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -36,7 +40,8 @@ export function fetchPostAiApiKeyEdit(data: Api.AiApiKeyManage.AiApiKeyFormData)
 export function fetchPostAiApiKeyRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-api-key/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -44,7 +49,8 @@ export function fetchPostAiApiKeyRemove(id: string) {
 export function fetchPostAiApiKeyEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-api-key/enable-status',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -52,6 +58,7 @@ export function fetchPostAiApiKeyEnableStatus(params: { id: string; status: numb
 export function fetchGetAiApiKeyOptions() {
   return request.get<Api.AiApiKeyManage.AiApiKeyListItem[]>({
     url: '/bedrock-ai/ai-api-key/list',
-    params: { status: 1 }
+    params: { status: 1 },
+    crypto: true
   })
 }

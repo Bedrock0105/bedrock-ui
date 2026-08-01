@@ -166,6 +166,11 @@ export interface EnvConfig {
   VITE_USE_GZIP?: string
   // 是否开启 CDN
   VITE_USE_CDN?: string
+  // API 加解密
+  VITE_CRYPTO_ENABLED?: string
+  VITE_CRYPTO_ALGORITHM?: string
+  VITE_CRYPTO_KEY?: string
+  VITE_CRYPTO_PARAM_NAME?: string
 }
 
 // 应用配置

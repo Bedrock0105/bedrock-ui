@@ -3,7 +3,8 @@ import request from '@/utils/http'
 export function fetchGetOperationList(params: Api.OperationManage.OperationSearchPageParams) {
   return request.get<Api.OperationManage.OperationConfigPage>({
     url: '/bedrock-log/log-operation/page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -11,6 +12,7 @@ export function fetchGetOperationList(params: Api.OperationManage.OperationSearc
 export function fetchGetOperationDetail(id: string) {
   return request.get<Api.OperationManage.OperationFormData>({
     url: '/bedrock-log/log-operation/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }

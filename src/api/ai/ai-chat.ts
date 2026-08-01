@@ -6,7 +6,8 @@ import { BaseResponse } from '@/types'
 export function fetchGetAiChatRecordList() {
   return request.get<Api.AiChat.AiChatRecordListItem[]>({
     url: '/bedrock-ai/ai-chat-record/list',
-    params: { chatType: 'CHAT' }
+    params: { chatType: 'CHAT' },
+    crypto: true
   })
 }
 
@@ -16,7 +17,8 @@ export function fetchGetAiChatRecordAdminListPage(
 ) {
   return request.get<Api.AiChatHistoryManage.AiChatRecordAdminPage>({
     url: '/bedrock-ai/ai-chat-record/admin/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -24,7 +26,8 @@ export function fetchGetAiChatRecordAdminListPage(
 export function fetchGetAiChatRecordAdminDetail(id: string) {
   return request.get<Api.AiChatHistoryManage.AiChatRecordAdminDetail>({
     url: '/bedrock-ai/ai-chat-record/admin/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -32,7 +35,8 @@ export function fetchGetAiChatRecordAdminDetail(id: string) {
 export function fetchGetAiChatRecordDetail(id: string) {
   return request.get<Api.AiChat.AiChatRecordDetail>({
     url: '/bedrock-ai/ai-chat-record/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -40,7 +44,8 @@ export function fetchGetAiChatRecordDetail(id: string) {
 export function fetchPutAiChatRecordEdit(data: Api.AiChat.AiChatRecordEditForm) {
   return request.put<null>({
     url: '/bedrock-ai/ai-chat-record/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -48,7 +53,8 @@ export function fetchPutAiChatRecordEdit(data: Api.AiChat.AiChatRecordEditForm) 
 export function fetchDelAiChatRecordRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-chat-record/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -56,7 +62,8 @@ export function fetchDelAiChatRecordRemove(id: string) {
 export function fetchPutAiChatRecordTop(params: { id: string; isTop: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-chat-record/top',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -64,7 +71,8 @@ export function fetchPutAiChatRecordTop(params: { id: string; isTop: number }) {
 export function fetchPostAiChatRecordCreateFromRole(roleId: string) {
   return request.post<Api.AiChat.AiChatRecordDetail>({
     url: '/bedrock-ai/ai-chat-record/create-from-role',
-    params: { roleId }
+    params: { roleId },
+    crypto: true
   })
 }
 
@@ -72,7 +80,8 @@ export function fetchPostAiChatRecordCreateFromRole(roleId: string) {
 export function fetchGetAiChatMessageList(recordId: string) {
   return request.get<Api.AiChat.AiChatMessageListItem[]>({
     url: '/bedrock-ai/ai-chat-message/list',
-    params: { recordId }
+    params: { recordId },
+    crypto: true
   })
 }
 
@@ -80,7 +89,8 @@ export function fetchGetAiChatMessageList(recordId: string) {
 export function fetchPostAiChatSend(data: Api.AiChat.AiChatSendParam) {
   return request.post<Api.AiChat.AiChatSendVO>({
     url: '/bedrock-ai/ai-chat-record/send-char',
-    data
+    data,
+    crypto: true
   })
 }
 

@@ -6,7 +6,8 @@ export function fetchPostAiKnowledgeChunkSubmit(
 ) {
   return request.post<null>({
     url: '/bedrock-ai/ai-knowledge-chunk/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -16,7 +17,8 @@ export function fetchPutAiKnowledgeChunkEdit(
 ) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge-chunk/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -24,7 +26,8 @@ export function fetchPutAiKnowledgeChunkEdit(
 export function fetchDelAiKnowledgeChunkRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-knowledge-chunk/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -32,7 +35,8 @@ export function fetchDelAiKnowledgeChunkRemove(id: string) {
 export function fetchGetAiKnowledgeChunkDetail(id: string) {
   return request.get<Api.AiKnowledgeChunkManage.AiKnowledgeChunkDetail>({
     url: '/bedrock-ai/ai-knowledge-chunk/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -42,7 +46,8 @@ export function fetchGetAiKnowledgeChunkList(
 ) {
   return request.get<Api.AiKnowledgeChunkManage.AiKnowledgeChunkListItem[]>({
     url: '/bedrock-ai/ai-knowledge-chunk/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -50,7 +55,8 @@ export function fetchGetAiKnowledgeChunkList(
 export function fetchPutAiKnowledgeChunkEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge-chunk/enable-status',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -60,6 +66,7 @@ export function fetchPostAiKnowledgeChunkSearch(
 ) {
   return request.post<Api.AiKnowledgeChunkManage.AiKnowledgeChunkSearchResult[]>({
     url: '/bedrock-ai/ai-knowledge-chunk/search',
-    data
+    data,
+    crypto: true
   })
 }

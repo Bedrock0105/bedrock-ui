@@ -8,7 +8,8 @@ import request from '@/utils/http'
 export function fetchGetAiTokenUsageList(params: Api.AiTokenUsageManage.AiTokenUsageSearchPageParams) {
   return request.get<Api.AiTokenUsageManage.AiTokenUsagePage>({
     url: '/bedrock-ai/ai-token-usage/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -16,13 +17,15 @@ export function fetchGetAiTokenUsageList(params: Api.AiTokenUsageManage.AiTokenU
 export function fetchGetAiTokenUsageDetail(id: string) {
   return request.get<Api.AiTokenUsageManage.AiTokenUsageDetail>({
     url: '/bedrock-ai/ai-token-usage/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
 /** 获取 Token 用量统计概览（工作台 Dashboard 卡片与图表） */
 export function fetchGetAiTokenUsageStats() {
   return request.get<Api.AiTokenUsageManage.AiTokenUsageStats>({
-    url: '/bedrock-ai/ai-token-usage/stats'
+    url: '/bedrock-ai/ai-token-usage/stats',
+    crypto: true
   })
 }

@@ -6,7 +6,8 @@ export function fetchGetAiKnowledgeSelectList(
 ) {
   return request.get<Api.AiKnowledgeManage.AiKnowledgeListItem[]>({
     url: '/bedrock-ai/ai-knowledge/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -14,7 +15,8 @@ export function fetchGetAiKnowledgeSelectList(
 export function fetchGetAiKnowledgeList(params: Api.AiKnowledgeManage.AiKnowledgeSearchPageParams) {
   return request.get<Api.AiKnowledgeManage.AiKnowledgePage>({
     url: '/bedrock-ai/ai-knowledge/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -22,7 +24,8 @@ export function fetchGetAiKnowledgeList(params: Api.AiKnowledgeManage.AiKnowledg
 export function fetchGetAiKnowledgeDetail(id: string) {
   return request.get<Api.AiKnowledgeManage.AiKnowledgeFormData>({
     url: '/bedrock-ai/ai-knowledge/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -30,7 +33,8 @@ export function fetchGetAiKnowledgeDetail(id: string) {
 export function fetchPostAiKnowledgeSubmit(data: Api.AiKnowledgeManage.AiKnowledgeFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-knowledge/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -38,7 +42,8 @@ export function fetchPostAiKnowledgeSubmit(data: Api.AiKnowledgeManage.AiKnowled
 export function fetchPostAiKnowledgeEdit(data: Api.AiKnowledgeManage.AiKnowledgeFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -46,7 +51,8 @@ export function fetchPostAiKnowledgeEdit(data: Api.AiKnowledgeManage.AiKnowledge
 export function fetchPostAiKnowledgeRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-knowledge/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -54,7 +60,8 @@ export function fetchPostAiKnowledgeRemove(id: string) {
 export function fetchPostAiKnowledgeEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-knowledge/enable-status',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -62,6 +69,7 @@ export function fetchPostAiKnowledgeEnableStatus(params: { id: string; status: n
 export function fetchTestAiKnowledgeVectorStore(params: { modelId: string; vectorDbId: string }) {
   return request.get<unknown>({
     url: '/bedrock-ai/ai-knowledge/test-vector-store',
-    params
+    params,
+    crypto: true
   })
 }

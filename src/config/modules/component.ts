@@ -68,6 +68,14 @@ export const globalComponentsConfig: GlobalComponentConfig[] = [
       () => import('@/components/core/others/art-watermark/index.vue')
     ),
     enabled: true
+  },
+  {
+    name: 'AI 客服浮窗',
+    key: 'ai-cs-widget',
+    component: defineAsyncComponent(
+      () => import('@/components/core/layouts/art-ai-cs-widget/index.vue')
+    ),
+    enabled: true
   }
 ]
 

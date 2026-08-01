@@ -34,7 +34,7 @@ export const SETTING_DEFAULT_CONFIG = {
   /** 菜单是否展开 */
   menuOpen: true,
   /** 双菜单是否显示文本 */
-  dualMenuShowText: false,
+  dualMenuShowText: true,
   /** 系统主题类型 */
   systemThemeType: SystemThemeEnum.AUTO,
   /** 系统主题模式 */

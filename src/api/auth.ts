@@ -40,10 +40,7 @@ export function fetchPostLogOut(userId?: string) {
  */
 export function fetchGetUserInfo() {
   return request.get<Api.Auth.UserInfo>({
-    url: '/bedrock-system/admin/info'
-    // 自定义请求头
-    // headers: {
-    //   'X-Custom-Header': 'your-custom-value'
-    // }
+    url: '/bedrock-system/admin/info',
+    crypto: true
   })
 }

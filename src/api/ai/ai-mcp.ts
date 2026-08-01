@@ -4,7 +4,8 @@ import request from '@/utils/http'
 export function fetchGetAiMcpList(params: Api.AiMcpManage.AiMcpSearchPageParams) {
   return request.get<Api.AiMcpManage.AiMcpPage>({
     url: '/bedrock-ai/ai-mcp/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -12,7 +13,8 @@ export function fetchGetAiMcpList(params: Api.AiMcpManage.AiMcpSearchPageParams)
 export function fetchGetAiMcpDetail(id: string) {
   return request.get<Api.AiMcpManage.AiMcpFormData>({
     url: '/bedrock-ai/ai-mcp/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -20,7 +22,8 @@ export function fetchGetAiMcpDetail(id: string) {
 export function fetchPostAiMcpSubmit(data: Api.AiMcpManage.AiMcpFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-mcp/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -28,7 +31,8 @@ export function fetchPostAiMcpSubmit(data: Api.AiMcpManage.AiMcpFormData) {
 export function fetchPostAiMcpEdit(data: Api.AiMcpManage.AiMcpFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-mcp/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -36,7 +40,8 @@ export function fetchPostAiMcpEdit(data: Api.AiMcpManage.AiMcpFormData) {
 export function fetchPostAiMcpRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-mcp/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -44,7 +49,8 @@ export function fetchPostAiMcpRemove(id: string) {
 export function fetchPostAiMcpEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-mcp/enable-status',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -52,7 +58,8 @@ export function fetchPostAiMcpEnableStatus(params: { id: string; status: number 
 export function fetchGetAiMcpOptions() {
   return request.get<Api.AiMcpManage.AiMcpListItem[]>({
     url: '/bedrock-ai/ai-mcp/list',
-    params: { status: 1 }
+    params: { status: 1 },
+    crypto: true
   })
 }
 
@@ -60,6 +67,7 @@ export function fetchGetAiMcpOptions() {
 export function fetchPostAiMcpTest(data: Api.AiMcpManage.AiMcpFormData) {
   return request.post<Api.AiMcpManage.AiMcpToolItem[]>({
     url: '/bedrock-ai/ai-mcp/test',
-    data
+    data,
+    crypto: true
   })
 }

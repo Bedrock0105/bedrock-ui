@@ -8,7 +8,8 @@ export function fetchGetAiModelSelectList(
 ) {
   return request.get<Api.AiModelManage.AiModelListItem[]>({
     url: '/bedrock-ai/ai-model/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -16,7 +17,8 @@ export function fetchGetAiModelSelectList(
 export function fetchGetAiModelList(params: Api.AiModelManage.AiModelSearchPageParams) {
   return request.get<Api.AiModelManage.AiModelPage>({
     url: '/bedrock-ai/ai-model/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -24,7 +26,8 @@ export function fetchGetAiModelList(params: Api.AiModelManage.AiModelSearchPageP
 export function fetchGetAiModelDetail(id: string) {
   return request.get<Api.AiModelManage.AiModelFormData>({
     url: '/bedrock-ai/ai-model/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -32,7 +35,8 @@ export function fetchGetAiModelDetail(id: string) {
 export function fetchPostAiModelSubmit(data: Api.AiModelManage.AiModelFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-model/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -40,7 +44,8 @@ export function fetchPostAiModelSubmit(data: Api.AiModelManage.AiModelFormData) 
 export function fetchPostAiModelEdit(data: Api.AiModelManage.AiModelFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-model/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -48,7 +53,8 @@ export function fetchPostAiModelEdit(data: Api.AiModelManage.AiModelFormData) {
 export function fetchPostAiModelRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-model/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -56,6 +62,7 @@ export function fetchPostAiModelRemove(id: string) {
 export function fetchPostAiModelEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-model/enable-status',
-    params
+    params,
+    crypto: true
   })
 }

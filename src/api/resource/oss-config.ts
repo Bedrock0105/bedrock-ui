@@ -3,7 +3,8 @@ import request from '@/utils/http'
 export function fetchGetOssConfigList(params: Api.OssConfigManage.OssConfigSearchPageParams) {
   return request.get<Api.OssConfigManage.OssConfigPage>({
     url: '/bedrock-resource/oss-config/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -11,28 +12,32 @@ export function fetchGetOssConfigList(params: Api.OssConfigManage.OssConfigSearc
 export function fetchGetOssConfigDetail(id: string) {
   return request.get<Api.OssConfigManage.OssConfigFormData>({
     url: '/bedrock-resource/oss-config/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 /**添加保存方法 */
 export function fetchPostOssConfigSubmit(data: Api.OssConfigManage.OssConfigFormData) {
   return request.post<null>({
     url: '/bedrock-resource/oss-config/submit',
-    data
+    data,
+    crypto: true
   })
 }
 /**修改方法 */
 export function fetchPostOssConfigEdit(data: Api.OssConfigManage.OssConfigFormData) {
   return request.put<null>({
     url: '/bedrock-resource/oss-config/edit',
-    data
+    data,
+    crypto: true
   })
 }
 /**删除方法 */
 export function fetchPostOssConfigRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-resource/oss-config/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -40,6 +45,7 @@ export function fetchPostOssConfigRemove(id: string) {
 export function fetchPostOssConfigEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-resource/oss-config/enable-status',
-    params
+    params,
+    crypto: true
   })
 }

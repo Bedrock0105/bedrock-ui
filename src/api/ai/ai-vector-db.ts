@@ -6,7 +6,8 @@ export function fetchGetAiVectorDbSelectList(
 ) {
   return request.get<Api.AiVectorDbManage.AiVectorDbListItem[]>({
     url: '/bedrock-ai/ai-vector-db/list',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -14,7 +15,8 @@ export function fetchGetAiVectorDbSelectList(
 export function fetchGetAiVectorDbList(params: Api.AiVectorDbManage.AiVectorDbSearchPageParams) {
   return request.get<Api.AiVectorDbManage.AiVectorDbPage>({
     url: '/bedrock-ai/ai-vector-db/list-page',
-    params
+    params,
+    crypto: true
   })
 }
 
@@ -22,7 +24,8 @@ export function fetchGetAiVectorDbList(params: Api.AiVectorDbManage.AiVectorDbSe
 export function fetchGetAiVectorDbDetail(id: string) {
   return request.get<Api.AiVectorDbManage.AiVectorDbFormData>({
     url: '/bedrock-ai/ai-vector-db/detail',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -30,7 +33,8 @@ export function fetchGetAiVectorDbDetail(id: string) {
 export function fetchPostAiVectorDbSubmit(data: Api.AiVectorDbManage.AiVectorDbFormData) {
   return request.post<null>({
     url: '/bedrock-ai/ai-vector-db/submit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -38,7 +42,8 @@ export function fetchPostAiVectorDbSubmit(data: Api.AiVectorDbManage.AiVectorDbF
 export function fetchPostAiVectorDbEdit(data: Api.AiVectorDbManage.AiVectorDbFormData) {
   return request.put<null>({
     url: '/bedrock-ai/ai-vector-db/edit',
-    data
+    data,
+    crypto: true
   })
 }
 
@@ -46,7 +51,8 @@ export function fetchPostAiVectorDbEdit(data: Api.AiVectorDbManage.AiVectorDbFor
 export function fetchPostAiVectorDbRemove(id: string) {
   return request.del<null>({
     url: '/bedrock-ai/ai-vector-db/remove',
-    params: { id }
+    params: { id },
+    crypto: true
   })
 }
 
@@ -54,6 +60,7 @@ export function fetchPostAiVectorDbRemove(id: string) {
 export function fetchPostAiVectorDbEnableStatus(params: { id: string; status: number }) {
   return request.put<null>({
     url: '/bedrock-ai/ai-vector-db/enable-status',
-    params
+    params,
+    crypto: true
   })
 }

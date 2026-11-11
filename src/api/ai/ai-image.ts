@@ -5,7 +5,7 @@ export function fetchPostAiGenerateImage(data: Api.AiPainting.AiImageParam) {
   return request.post<Api.AiPainting.AiImageResult>({
     url: '/bedrock-ai/ai-chat-record/generate-image',
     data,
-    timeout: 120000 // 图片生成较慢，单独放宽至 120s,
+    timeout: 120000, // 图片生成较慢，单独放宽至 120s,
     crypto: true
   })
 }

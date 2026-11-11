@@ -222,6 +222,15 @@
     "outside": {
       "title": "内嵌页面"
     },
+    "oauthLogin": {
+      "title": "授权登录"
+    },
+    "oauthConfirm": {
+      "title": "授权确认"
+    },
+    "oauthError": {
+      "title": "授权错误"
+    },
     "dashboard": {
       "title": "仪表盘",
       "console": "工作台"

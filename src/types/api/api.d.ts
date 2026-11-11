@@ -65,6 +65,25 @@ declare namespace Api {
       refresh_token: string
     }
 
+    /** 授权确认项（对应后端 OAuth2AuthorizeParam.Approval） */
+    interface OAuth2Approval {
+      scope: string
+      clientId: string
+      approved: boolean
+    }
+
+    /** 当前授权请求参数（对应后端 OAuth2AuthorizeParam） */
+    interface OAuth2AuthorizeParam {
+      responseType?: string
+      clientId?: string
+      redirectUri?: string
+      scope?: string
+      state?: string
+      tenantId?: string
+      approved?: boolean
+      approvals?: OAuth2Approval[]
+    }
+
     /** 用户信息 */
     interface UserInfo {
       id: string

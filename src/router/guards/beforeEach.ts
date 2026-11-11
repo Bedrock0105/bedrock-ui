@@ -285,13 +285,12 @@ async function handleDynamicRoutes(
     // 7. 验证工作标签页
     useWorktabStore().validateWorktabs(router)
 
-    // 8. 验证目标路径权限
+    // 8. 验证目标路径权限（静态路由不在菜单里，跳过校验以免踢去首页）
     const { homePath } = useCommon()
-    const { path: validatedPath, hasPermission } = RoutePermissionValidator.validatePath(
-      to.path,
-      menuList,
-      homePath.value || '/'
-    )
+    const isStatic = isStaticRoute(to.path)
+    const { path: validatedPath, hasPermission } = isStatic
+      ? { path: to.path, hasPermission: true }
+      : RoutePermissionValidator.validatePath(to.path, menuList, homePath.value || '/')
 
     // 初始化成功，重置进行中标记
     routeInitInProgress = false
@@ -310,7 +309,7 @@ async function handleDynamicRoutes(
         replace: true
       })
     } else {
-      // 有权限，正常导航
+      // 有权限或静态路由，正常导航
       next({
         path: to.path,
         query: to.query,

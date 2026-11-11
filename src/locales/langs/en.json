@@ -222,6 +222,15 @@
     "outside": {
       "title": "Outside"
     },
+    "oauthLogin": {
+      "title": "OAuth Login"
+    },
+    "oauthConfirm": {
+      "title": "OAuth Confirm"
+    },
+    "oauthError": {
+      "title": "OAuth Error"
+    },
     "dashboard": {
       "title": "Dashboard",
       "console": "Console"

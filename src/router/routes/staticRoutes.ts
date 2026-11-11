@@ -37,6 +37,24 @@ export const staticRoutes: AppRouteRecordRaw[] = [
     meta: { title: 'menus.forgetPassword.title', isHideTab: true }
   },
   {
+    path: '/auth/oauth/login',
+    name: 'OAuthLogin',
+    component: () => import('@/views/auth/oauth/LoginView.vue'),
+    meta: { title: 'menus.oauthLogin.title', isHideTab: true }
+  },
+  {
+    path: '/auth/oauth/confirm',
+    name: 'OAuthConfirm',
+    component: () => import('@/views/auth/oauth/ConfirmView.vue'),
+    meta: { title: 'menus.oauthConfirm.title', isHideTab: true }
+  },
+  {
+    path: '/auth/oauth/error',
+    name: 'OAuthError',
+    component: () => import('@/views/auth/oauth/ErrorView.vue'),
+    meta: { title: 'menus.oauthError.title', isHideTab: true }
+  },
+  {
     path: '/403',
     name: 'Exception403',
     component: () => import('@views/exception/403/index.vue'),

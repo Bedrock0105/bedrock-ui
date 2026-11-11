@@ -1,4 +1,5 @@
 import request from '@/utils/http'
+import { useUserStore } from '@/store/modules/user'
 
 /**
  * 登录
@@ -25,7 +26,6 @@ export function fetchPostLogOut(userId?: string) {
   return request.post<null>({
     url: '/bedrock-auth/oauth/logout',
     params: { userId },
-    isLogin: true,
     showErrorMessage: false // 不显示错误消息
     // 自定义请求头
     // headers: {
@@ -34,6 +34,24 @@ export function fetchPostLogOut(userId?: string) {
   })
 }
 
+/**
+ * 获取当前授权请求参数
+ * @returns 当前授权请求参数；尚未发起授权时 data 为 null
+ */
+export function fetchOAuthAuthorizeParam() {
+  return request.get<Api.Auth.OAuth2AuthorizeParam>({
+    url: '/bedrock-auth/oauth/authorize/param'
+  })
+}
+/**
+ * 拼接 OAuth 授权入口 URL，通过 query 参数 Authorization 携带 token（后端 AuthUtil 可读请求参数）
+ * @returns 授权重定向 URL，形如 /bedrock-auth/oauth/authorize?Authorization=Bearer%20...
+ */
+export function getOAuthAuthorizeRedirectUrl() {
+  const userStore = useUserStore()
+  const authorization = encodeURIComponent(`${userStore.tokenType} ${userStore.accessToken}`)
+  return `${import.meta.env.VITE_API_URL}/bedrock-auth/oauth/authorize?Authorization=${authorization}`
+}
 /**
  * 获取用户信息
  * @returns 用户信息

@@ -15,7 +15,12 @@
               </ElButton>
             </ElTooltip>
             <ElTooltip content="历史对话">
-              <ElButton text circle :type="historyOpen ? 'primary' : undefined" @click="toggleHistory">
+              <ElButton
+                text
+                circle
+                :type="historyOpen ? 'primary' : undefined"
+                @click="toggleHistory"
+              >
                 <ArtSvgIcon icon="ri:history-line" class="text-base" />
               </ElButton>
             </ElTooltip>

@@ -25,9 +25,8 @@
 
 <script setup lang="ts">
   import type { FormInstance, FormRules, UploadUserFile } from 'element-plus'
-  import { ElIcon, ElTooltip } from 'element-plus'
-  import { QuestionFilled } from '@element-plus/icons-vue'
   import { useDict } from '@/utils'
+  import { createLabelTooltip } from '@/utils/form'
   import CryptoJS from 'crypto-js'
   import { fetchGetTenantPackageList } from '@/api/system/tenant-package'
   import {
@@ -104,7 +103,7 @@
     ],
     tenantName: [{ required: true, message: '请输入企业名称', trigger: 'blur' }],
     tenantShortName: [{ required: true, message: '请输入企业简称', trigger: 'blur' }],
-    tenantLogo: [{ required: true, message: '请上传企业LOGO', trigger: 'blur' }],
+    uploadTenantLogo: [{ required: true, message: '请上传企业LOGO', trigger: 'blur' }],
     contactPerson: [{ required: true, message: '请输入联系人姓名', trigger: 'blur' }],
     contactPhone: [
       { required: true, message: '请输入联系人手机号', trigger: 'blur' },
@@ -117,8 +116,7 @@
         message: '请输入正确的邮箱格式',
         trigger: 'blur'
       }
-    ],
-    packageId: [{ required: true, message: '请选择租户套餐', trigger: 'blur' }]
+    ]
   }
   /**表单内容 */
   const items = computed(() => [
@@ -136,7 +134,7 @@
     },
     {
       label: '企业LOGO',
-      key: 'tenantLogo',
+      key: 'uploadTenantLogo',
       type: 'uploadfile',
       span: 24,
       props: {
@@ -256,26 +254,6 @@
     }
   ])
   /**
-   * 创建带 tooltip 的表单标签
-   * @param label 标签文本
-   * @param tooltip 提示文本
-   * @returns 渲染函数
-   */
-  const createLabelTooltip = (label: string, tooltip: string) => {
-    return () =>
-      h('span', { class: 'flex items-center' }, [
-        h('span', label),
-        h(
-          ElTooltip,
-          {
-            content: tooltip,
-            placement: 'top'
-          },
-          () => h(ElIcon, { class: 'ml-0.5 cursor-help' }, () => h(QuestionFilled))
-        )
-      ])
-  }
-  /**
    * 初始化表单数据
    * 根据对话框类型（新增/编辑）填充表单
    */
@@ -326,11 +304,12 @@
    */
   const handleSubmit = async () => {
     if (!formRef.value) return
-    if (formData.uploadTenantLogo) {
-      formData.tenantLogo = formData.uploadTenantLogo[0].url as string
-    }
+
     await formRef.value.validate(async (valid) => {
       if (valid) {
+        if (formData.uploadTenantLogo) {
+          formData.tenantLogo = formData.uploadTenantLogo[0].url as string
+        }
         if (dialogType.value !== 'add' && formData.id) {
           await fetchPostTenantEdit(formData)
         } else {

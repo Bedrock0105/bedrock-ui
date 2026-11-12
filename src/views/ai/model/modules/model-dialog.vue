@@ -24,11 +24,11 @@
 
 <script setup lang="ts">
   import type { FormInstance, FormRules, UploadUserFile } from 'element-plus'
-  import { ElAlert, ElIcon, ElTooltip } from 'element-plus'
-  import { QuestionFilled } from '@element-plus/icons-vue'
+  import { ElAlert } from 'element-plus'
   import ArtButtonDebounce from '@/components/core/forms/art-button-debounce/index.vue'
   import ArtForm from '@/components/core/forms/art-form/index.vue'
   import { useDict } from '@/utils'
+  import { createLabelTooltip } from '@/utils/form'
   import {
     fetchGetAiModelDetail,
     fetchPostAiModelEdit,
@@ -99,17 +99,6 @@
   // API Key 配置下拉选项（bedrock_ai_api_key.id）
   const apiKeyOptions = ref<{ label: string; value: string }[]>([])
 
-  /** 创建带提示的表单标签 */
-  const createLabelTooltip = (label: string, tooltip: string) => {
-    return () =>
-      h('span', { class: 'flex items-center' }, [
-        h('span', label),
-        h(ElTooltip, { content: tooltip, placement: 'top' }, () =>
-          h(ElIcon, { class: 'ml-0.5 cursor-help' }, () => h(QuestionFilled))
-        )
-      ])
-  }
-
   const CHAT_MODEL_TYPE = 'CHAT'
 
   /** 是否为对话模型，仅对话模型需要配置温度、Token、上下文消息数与多模态 */
@@ -123,39 +112,37 @@
   })
 
   // 表单验证规则（对话模型才校验温度、Max Tokens、最大消息数）
-  const rules = computed(
-    (): FormRules => ({
-      apiKeyId: [{ required: true, message: '请选择 API Key 配置', trigger: 'change' }],
-      modelName: [{ required: true, message: '请输入模型名称', trigger: 'blur' }],
-      model: [{ required: true, message: '请输入模型标识', trigger: 'blur' }],
-      platform: [{ required: true, message: '请选择厂商平台', trigger: 'change' }],
-      modelType: [{ required: true, message: '请选择模型类型', trigger: 'change' }],
-      ...(isChatModel.value
-        ? {
-            temperature: [
-              { required: true, message: '请输入温度', trigger: 'blur' },
-              {
-                validator: (_rule, value, callback) => {
-                  if (value === undefined || value === null || value === '') {
-                    callback(new Error('请输入温度'))
-                    return
-                  }
-                  const num = Number(value)
-                  if (Number.isNaN(num) || num < 0 || num > 1) {
-                    callback(new Error('温度范围为 0-1 的小数'))
-                    return
-                  }
-                  callback()
-                },
-                trigger: 'blur'
-              }
-            ],
-            maxTokens: [{ required: true, message: '请输入 Max Tokens', trigger: 'blur' }],
-            maxMessages: [{ required: true, message: '请输入最大消息数量', trigger: 'blur' }]
-          }
-        : {})
-    })
-  )
+  const rules = computed((): FormRules => ({
+    apiKeyId: [{ required: true, message: '请选择 API Key 配置', trigger: 'change' }],
+    modelName: [{ required: true, message: '请输入模型名称', trigger: 'blur' }],
+    model: [{ required: true, message: '请输入模型标识', trigger: 'blur' }],
+    platform: [{ required: true, message: '请选择厂商平台', trigger: 'change' }],
+    modelType: [{ required: true, message: '请选择模型类型', trigger: 'change' }],
+    ...(isChatModel.value
+      ? {
+          temperature: [
+            { required: true, message: '请输入温度', trigger: 'blur' },
+            {
+              validator: (_rule, value, callback) => {
+                if (value === undefined || value === null || value === '') {
+                  callback(new Error('请输入温度'))
+                  return
+                }
+                const num = Number(value)
+                if (Number.isNaN(num) || num < 0 || num > 1) {
+                  callback(new Error('温度范围为 0-1 的小数'))
+                  return
+                }
+                callback()
+              },
+              trigger: 'blur'
+            }
+          ],
+          maxTokens: [{ required: true, message: '请输入 Max Tokens', trigger: 'blur' }],
+          maxMessages: [{ required: true, message: '请输入最大消息数量', trigger: 'blur' }]
+        }
+      : {})
+  }))
 
   /** 对话模型专属表单项 */
   const chatConfigItems = [

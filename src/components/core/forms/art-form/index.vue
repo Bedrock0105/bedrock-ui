@@ -100,6 +100,7 @@
   import { useI18n } from 'vue-i18n'
   import type { Component } from 'vue'
   import ArtUpload from '@/components/core/forms/art-upload/index.vue'
+  import ArtIconSelect from '@/components/core/forms/art-icon-select/index.vue'
   import {
     ElCascader,
     ElCheckbox,
@@ -141,7 +142,8 @@
     timepicker: ElTimePicker, // 时间选择器
     timeselect: ElTimeSelect, // 时间选择
     treeselect: ElTreeSelect, // 树选择器
-    uploadfile: ArtUpload // 文件上传
+    uploadfile: ArtUpload, // 文件上传
+    iconselect: ArtIconSelect // 图标选择（Remix / Iconify）
   }
 
   const { width } = useWindowSize()
@@ -218,7 +220,7 @@
 
   const emit = defineEmits<FormEmits>()
 
-  const modelValue = defineModel<Record<string, any>>({ default: {} })
+  const modelValue = defineModel<Record<string, any>>({ default: () => ({}) })
 
   const rootProps = ['label', 'labelWidth', 'key', 'type', 'hidden', 'span', 'slots']
 

@@ -121,14 +121,15 @@
       apiParams: { current: 1, size: 20, ...searchForm.value },
       columnsFactory: () => [
         { type: 'index', width: 60, label: '序号' },
-        { prop: 'keyName', label: '名称', width: 200 },
+        { prop: 'keyName', label: '名称', width: 120 },
         {
           prop: 'platform',
           label: '厂商平台',
+          width: 200,
           formatter: (row) => platformDict.getLabel(row.platform) || row.platform
         },
         { prop: 'baseUrl', label: 'Base URL', minWidth: 180 },
-        { prop: 'apiPath', label: 'API PATH', minWidth: 160 },
+        // { prop: 'apiPath', label: 'API PATH', minWidth: 160 },
         { prop: 'status', label: '状态', useSlot: true, width: 100 },
         { prop: 'remark', label: '描述', minWidth: 160 },
         {

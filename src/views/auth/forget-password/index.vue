@@ -22,7 +22,7 @@
             <ElButton
               class="w-full custom-height"
               type="primary"
-              @click="register"
+              @click="forgetPassword"
               :loading="loading"
               v-ripple
             >
@@ -50,7 +50,7 @@
   const username = ref('')
   const loading = ref(false)
 
-  const register = async () => {}
+  const forgetPassword = async () => {}
 
   const toLogin = () => {
     router.push({ name: 'Login' })

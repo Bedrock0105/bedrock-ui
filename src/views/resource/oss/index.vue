@@ -142,7 +142,7 @@
         {
           prop: 'configName',
           label: '配置名称',
-          width: 280
+          width: 200
         },
         { prop: 'configCode', label: '配置编码' },
         {
@@ -167,10 +167,10 @@
           label: '配置状态',
           useSlot: true
         },
-        {
-          prop: 'publicUrl',
-          label: '公开访问前缀'
-        },
+        // {
+        //   prop: 'publicUrl',
+        //   label: '公开访问前缀'
+        // },
         {
           prop: 'remark',
           label: '备注'

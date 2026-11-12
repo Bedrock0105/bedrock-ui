@@ -1,6 +1,6 @@
 <template>
   <template v-for="(item, index) in filteredMenuItems" :key="getUniqueKey(item, index)">
-    <ElSubMenu v-if="hasChildren(item)" :index="item.path || item.meta.title" :level="level">
+    <ElSubMenu v-if="hasChildren(item)" :index="getMenuIndex(item, index)" :level="level">
       <template #title>
         <div class="menu-icon flex-cc">
           <ArtSvgIcon
@@ -26,7 +26,7 @@
 
     <ElMenuItem
       v-else
-      :index="isExternalLink(item) ? undefined : item.path || item.meta.title"
+      :index="getMenuIndex(item, index)"
       :level-item="level + 1"
       @click="goPage(item)"
     >
@@ -167,12 +167,15 @@
   }
 
   /**
-   * 判断是否为外部链接
+   * 生成菜单 index（ElMenu / ElSubMenu 的 index 必须为 string，不能为 undefined）
+   * 优先 path，其次 title；都缺失时用层级+下标兜底。
+   * 外链同样给稳定字符串，跳转仍由 goPage / handleMenuJump 处理。
    * @param item 菜单项数据
-   * @returns 是否为外部链接
+   * @param index 当前列表下标
+   * @returns 非空的 index 字符串
    */
-  const isExternalLink = (item: AppRouteRecord): boolean => {
-    return !!(item.meta.link && !item.meta.isIframe)
+  const getMenuIndex = (item: AppRouteRecord, index: number): string => {
+    return item.path || item.meta.title || `menu-${props.level}-${index}`
   }
 
   /**
@@ -183,6 +186,6 @@
    * @returns 唯一的 key
    */
   const getUniqueKey = (item: AppRouteRecord, index: number): string => {
-    return `${item.path || item.meta.title || 'menu'}-${props.level}-${index}`
+    return `${getMenuIndex(item, index)}-${props.level}-${index}`
   }
 </script>

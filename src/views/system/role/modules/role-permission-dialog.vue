@@ -243,7 +243,10 @@
     const keys: string[] = []
     const traverse = (nodeList: MenuNode[]): void => {
       nodeList.forEach((node) => {
-        if (node.name) keys.push(node.name)
+        // 与 ElTree node-key="id" 一致，不能用 name（菜单数据无 name 字段）
+        if (node.id != null && node.id !== '') {
+          keys.push(String(node.id))
+        }
         if (node.children?.length) traverse(node.children)
       })
     }

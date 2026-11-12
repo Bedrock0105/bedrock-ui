@@ -83,7 +83,7 @@
         <ElRow :gutter="20">
           <ElCol :span="12">
             <ElFormItem label="图标" prop="menuIcon">
-              <ElInput v-model="form.menuIcon" width="100%" placeholder="如：ri:user-line" />
+              <ArtIconSelect v-model="form.menuIcon" placeholder="如：ri:user-line" />
             </ElFormItem>
           </ElCol>
           <ElCol :span="12">
@@ -179,18 +179,18 @@
         <ElRow :gutter="20">
           <ElCol :span="12">
             <ElFormItem label="按钮名称" prop="menuName">
-              <ElInput v-model="form.menuName" placeholder="菜单名称" />
+              <ElInput v-model="form.menuName" placeholder="按钮名称" />
             </ElFormItem>
           </ElCol>
           <ElCol :span="12">
             <ElFormItem label="按钮编号" prop="menuCode">
-              <ElInput v-model="form.menuCode" placeholder="菜单编号" />
+              <ElInput v-model="form.menuCode" placeholder="按钮编号" />
             </ElFormItem>
           </ElCol>
         </ElRow>
         <ElRow :gutter="20">
           <ElCol :span="12">
-            <ElFormItem label="权限排序" prop="sort">
+            <ElFormItem label="按钮排序" prop="sort">
               <ElInputNumber
                 v-model="form.sort"
                 style="width: 100%"
@@ -214,9 +214,8 @@
 
 <script setup lang="ts">
   import type { FormInstance, FormRules } from 'element-plus'
-  import { ElIcon, ElTooltip } from 'element-plus'
-  import { QuestionFilled } from '@element-plus/icons-vue'
   import ArtButtonDebounce from '@/components/core/forms/art-button-debounce/index.vue'
+  import { createLabelTooltip } from '@/utils/form'
   import { fetchPostMenuSubmit, fetchPostMenuEdit } from '@/api/system/menu'
   type MeunListItem = Api.MeunManage.MeunListItem
   type MenuFormData = Api.MeunManage.MenuFormData
@@ -238,27 +237,6 @@
     dialogType: () => ['menu', 'externallinks'],
     parentId: '0'
   })
-
-  /**
-   * 创建带 tooltip 的表单标签
-   * @param label 标签文本
-   * @param tooltip 提示文本
-   * @returns 渲染函数
-   */
-  const createLabelTooltip = (label: string, tooltip: string) => {
-    return () =>
-      h('span', { class: 'flex items-center' }, [
-        h('span', label),
-        h(
-          ElTooltip,
-          {
-            content: tooltip,
-            placement: 'top'
-          },
-          () => h(ElIcon, { class: 'ml-0.5 cursor-help' }, () => h(QuestionFilled))
-        )
-      ])
-  }
 
   const emit = defineEmits<Emits>()
 

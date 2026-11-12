@@ -29,7 +29,6 @@
   const emit = defineEmits<Emits>()
 
   // 表单数据双向绑定
-  const searchBarRef = ref()
   const formData = computed({
     get: () => props.modelValue,
     set: (val) => emit('update:modelValue', val)
@@ -43,7 +42,7 @@
   // 表单配置
   const formItems = computed(() => [
     {
-      label: '创建日期',
+      label: '请求时间',
       key: 'daterange',
       type: 'datetime',
       props: {

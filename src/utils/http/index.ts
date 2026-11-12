@@ -84,8 +84,9 @@ const axiosInstance = axios.create({
   ],
   transformResponse: [
     (data, headers) => {
+      // const contentType = headers['content-type']
       const contentType = headers['content-type']
-      if (contentType?.includes(CONTENT_TYPE_JSON)) {
+      if (typeof contentType === 'string' && contentType?.includes(CONTENT_TYPE_JSON)) {
         try {
           return JSON.parse(data)
         } catch {

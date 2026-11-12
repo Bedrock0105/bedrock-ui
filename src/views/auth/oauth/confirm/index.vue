@@ -17,6 +17,16 @@
         <ElTag type="primary" effect="light" round>{{ clientId }}</ElTag>
       </div>
 
+      <div class="oauth-trail">
+        <span class="oauth-trail-text">名称</span>
+        <ElTag type="info" effect="light" round>{{ nickname }}</ElTag>
+      </div>
+
+      <div class="oauth-trail">
+        <span class="oauth-trail-text">账号</span>
+        <ElTag type="info" effect="light" round>{{ username }}</ElTag>
+      </div>
+
       <template v-if="!loading && approvals.length">
         <p class="oauth-section-label">请求的权限范围</p>
         <div class="oauth-scopes">
@@ -60,10 +70,12 @@
   import { ElMessage } from 'element-plus'
   import { Lock, Loading } from '@element-plus/icons-vue'
   import { fetchOAuthAuthorizeParam, getOAuthAuthorizeRedirectUrl } from '@/api/auth'
+  import { useUserStore } from '@/store/modules/user'
 
   defineOptions({ name: 'OAuthConfirm' })
 
   const route = useRoute()
+  const userStore = useUserStore()
 
   const loading = ref(true)
   const submitting = ref(false)
@@ -77,6 +89,10 @@
       ''
     )
   })
+
+  // 用户信息由动态路由初始化时写入 store，此处只读
+  const nickname = computed(() => userStore.getUserInfo?.nickname || '—')
+  const username = computed(() => userStore.getUserInfo?.username || '—')
 
   onMounted(async () => {
     try {

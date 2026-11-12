@@ -33,11 +33,10 @@
 
 <script setup lang="ts">
   import type { FormInstance, FormRules } from 'element-plus'
-  import { ElIcon, ElTooltip } from 'element-plus'
-  import { QuestionFilled } from '@element-plus/icons-vue'
   import ArtButtonDebounce from '@/components/core/forms/art-button-debounce/index.vue'
   import ArtForm from '@/components/core/forms/art-form/index.vue'
   import { useDict } from '@/utils'
+  import { createLabelTooltip } from '@/utils/form'
   import {
     fetchGetAiVectorDbDetail,
     fetchPostAiVectorDbEdit,
@@ -181,17 +180,6 @@
     if (!formData.vectorDbType || !currentHint.value) return null
     return currentHint.value
   })
-
-  /** 创建带提示的表单标签 */
-  const createLabelTooltip = (label: string, tooltip: string) => {
-    return () =>
-      h('span', { class: 'flex items-center' }, [
-        h('span', label),
-        h(ElTooltip, { content: tooltip, placement: 'top' }, () =>
-          h(ElIcon, { class: 'ml-0.5 cursor-help' }, () => h(QuestionFilled))
-        )
-      ])
-  }
 
   // 表单验证规则（本地向量无需 host/port）
   const rules = computed<FormRules>(() => {

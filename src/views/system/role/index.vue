@@ -77,7 +77,7 @@
   import RolePermissionDialog from './modules/role-permission-dialog.vue'
   import RolePermissionDataDialog from './modules/role-permission-data-dialog.vue'
   import RolePermissionApiDialog from './modules/role-permission-api-dialog.vue'
-
+  import ArtButtonTable from '@/components/core/forms/art-button-table/index.vue'
   defineOptions({ name: 'Role' })
 
   type RoleListItem = Api.RoleManage.RoleListItem
@@ -153,10 +153,22 @@
         {
           prop: 'operation',
           label: '操作',
-          width: 80,
+          width: 160,
           fixed: 'right',
           formatter: (row) =>
             h('div', [
+              h(ArtButtonTable, {
+                type: 'edit',
+                auth: 'edit',
+                title: '编辑角色',
+                onClick: () => showDialog('edit', row)
+              }),
+              h(ArtButtonTable, {
+                type: 'delete',
+                auth: 'delete',
+                title: '删除角色',
+                onClick: () => deleteRole(row)
+              }),
               h(ArtButtonMore, {
                 list: [
                   {
@@ -173,16 +185,6 @@
                     key: 'permission-link',
                     label: '接口权限',
                     auth: 'permission-link'
-                  },
-                  {
-                    key: 'edit',
-                    label: '编辑角色',
-                    auth: 'edit'
-                  },
-                  {
-                    key: 'delete',
-                    label: '删除角色',
-                    auth: 'delete'
                   }
                 ],
                 onClick: (item: ButtonMoreItem) => buttonMoreClick(item, row)
@@ -225,12 +227,6 @@
         break
       case 'permission-link':
         showPermissionDialog(item.key, row)
-        break
-      case 'edit':
-        showDialog('edit', row)
-        break
-      case 'delete':
-        deleteRole(row)
         break
     }
   }

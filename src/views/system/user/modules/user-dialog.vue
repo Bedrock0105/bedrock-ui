@@ -194,7 +194,7 @@
     uploadUserAvatar: [{ required: true, message: '请上传头像', trigger: 'blur' }],
     nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
     roleIds: [{ required: true, message: '请选择角色', trigger: 'blur' }],
-    deptIds: [{ required: true, message: '请选择部门', trigger: 'blur' }]
+    deptId: [{ required: true, message: '请选择部门', trigger: 'blur' }]
   }
   /**角色 */
   const roleList = ref<Api.RoleManage.RoleListItem[]>([])

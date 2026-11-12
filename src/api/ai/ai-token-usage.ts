@@ -5,7 +5,9 @@
 import request from '@/utils/http'
 
 /** 分页查询 Token 用量列表（管理端表格） */
-export function fetchGetAiTokenUsageList(params: Api.AiTokenUsageManage.AiTokenUsageSearchPageParams) {
+export function fetchGetAiTokenUsageList(
+  params: Api.AiTokenUsageManage.AiTokenUsageSearchPageParams
+) {
   return request.get<Api.AiTokenUsageManage.AiTokenUsagePage>({
     url: '/bedrock-ai/ai-token-usage/list-page',
     params,

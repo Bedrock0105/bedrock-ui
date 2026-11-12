@@ -8,24 +8,22 @@
  * 1. 安装所需图标集：pnpm add -D @iconify-json/[icon-set-name]
  * 2. 在此文件中导入并注册图标集
  * 3. 在组件中使用：<ArtSvgIcon icon="ri:home-line" />
+ * 4. 需要在 src/main.ts 添加 import '@utils/ui/iconify-loader' // 离线图标加载
  *
  * @module utils/ui/iconify-loader
  * @author Art Design Pro Team
  */
 
-// import { addCollection } from '@iconify/vue'
+import { addCollection } from '@iconify/vue'
 
-// // 导入离线图标数据
+// 系统必要图标库（Remix Icon，供 ArtSvgIcon / ArtIconSelect 离线使用）
+import riIcons from '@iconify-json/ri/icons.json'
 
-// // 系统必要图标库
-// import riIcons from '@iconify-json/ri/icons.json'
-
-// // 演示图标库（可选，生产环境可移除）
+// 演示图标库（可选，生产环境可移除）
 // import svgSpinners from '@iconify-json/svg-spinners/icons.json'
 // import lineMd from '@iconify-json/line-md/icons.json'
 
-// // 注册离线图标集
-
-// addCollection(riIcons)
+// 注册离线图标集
+addCollection(riIcons)
 // addCollection(svgSpinners)
 // addCollection(lineMd)

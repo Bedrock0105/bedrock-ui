@@ -39,19 +39,19 @@ export const staticRoutes: AppRouteRecordRaw[] = [
   {
     path: '/auth/oauth/login',
     name: 'OAuthLogin',
-    component: () => import('@/views/auth/oauth/LoginView.vue'),
+    component: () => import('@/views/auth/oauth/login/index.vue'),
     meta: { title: 'menus.oauthLogin.title', isHideTab: true }
   },
   {
     path: '/auth/oauth/confirm',
     name: 'OAuthConfirm',
-    component: () => import('@/views/auth/oauth/ConfirmView.vue'),
+    component: () => import('@/views/auth/oauth/confirm/index.vue'),
     meta: { title: 'menus.oauthConfirm.title', isHideTab: true }
   },
   {
     path: '/auth/oauth/error',
     name: 'OAuthError',
-    component: () => import('@/views/auth/oauth/ErrorView.vue'),
+    component: () => import('@/views/auth/oauth/error/index.vue'),
     meta: { title: 'menus.oauthError.title', isHideTab: true }
   },
   {

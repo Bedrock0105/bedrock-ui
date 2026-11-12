@@ -327,7 +327,7 @@
 </script>
 
 <style scoped>
-  @import '../login/style.css';
+  @import '../../login/style.css';
 </style>
 <style lang="scss" scoped>
   :deep(.el-select__wrapper) {

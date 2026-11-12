@@ -2,8 +2,14 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+dist.zip
 *.local
 .cursorrules
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
 
 # Auto-generated files
 src/types/import/auto-imports.d.ts

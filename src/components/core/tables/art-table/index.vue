@@ -9,47 +9,49 @@
       v-loading="!!loading"
       v-bind="{ ...$attrs, ...props, height, stripe, border, size, headerCellStyle }"
     >
-      <template v-for="col in columns" :key="col.prop || col.type">
-        <!-- 渲染全局序号列 -->
-        <ElTableColumn v-if="col.type === 'globalIndex'" v-bind="{ ...col }">
-          <template #default="{ $index }">
-            <span>{{ getGlobalIndex($index) }}</span>
-          </template>
-        </ElTableColumn>
+      <!-- columns 与 default 插槽合并进同一 #default，避免与子节点并存触发 Vue 警告 -->
+      <template #default>
+        <template v-for="col in columns" :key="col.prop || col.type">
+          <!-- 渲染全局序号列 -->
+          <ElTableColumn v-if="col.type === 'globalIndex'" v-bind="{ ...col }">
+            <template #default="{ $index }">
+              <span>{{ getGlobalIndex($index) }}</span>
+            </template>
+          </ElTableColumn>
 
-        <!-- 渲染展开行 -->
-        <ElTableColumn v-else-if="col.type === 'expand'" v-bind="cleanColumnProps(col)">
-          <template #default="{ row }">
-            <component :is="col.formatter ? col.formatter(row) : null" />
-          </template>
-        </ElTableColumn>
+          <!-- 渲染展开行 -->
+          <ElTableColumn v-else-if="col.type === 'expand'" v-bind="cleanColumnProps(col)">
+            <template #default="{ row }">
+              <component :is="col.formatter ? col.formatter(row) : null" />
+            </template>
+          </ElTableColumn>
 
-        <!-- 渲染普通列 -->
-        <ElTableColumn v-else v-bind="cleanColumnProps(col)">
-          <template v-if="col.useHeaderSlot && col.prop" #header="headerScope">
-            <slot
-              :name="col.headerSlotName || `${col.prop}-header`"
-              v-bind="{ ...headerScope, prop: col.prop, label: col.label }"
-            >
-              {{ col.label }}
-            </slot>
-          </template>
-          <template v-if="col.useSlot && col.prop" #default="slotScope">
-            <div v-if="slotScope.$index >= 0">
+          <!-- 渲染普通列 -->
+          <ElTableColumn v-else v-bind="cleanColumnProps(col)">
+            <template v-if="col.useHeaderSlot && col.prop" #header="headerScope">
               <slot
-                :name="col.slotName || col.prop"
-                v-bind="{
-                  ...slotScope,
-                  prop: col.prop,
-                  value: col.prop ? slotScope.row[col.prop] : undefined
-                }"
-              />
-            </div>
-          </template>
-        </ElTableColumn>
+                :name="col.headerSlotName || `${col.prop}-header`"
+                v-bind="{ ...headerScope, prop: col.prop, label: col.label }"
+              >
+                {{ col.label }}
+              </slot>
+            </template>
+            <template v-if="col.useSlot && col.prop" #default="slotScope">
+              <div v-if="slotScope.$index >= 0">
+                <slot
+                  :name="col.slotName || col.prop"
+                  v-bind="{
+                    ...slotScope,
+                    prop: col.prop,
+                    value: col.prop ? slotScope.row[col.prop] : undefined
+                  }"
+                />
+              </div>
+            </template>
+          </ElTableColumn>
+        </template>
+        <slot />
       </template>
-
-      <template v-if="$slots.default" #default><slot /></template>
 
       <template #empty>
         <div v-if="loading"></div>
@@ -85,11 +87,12 @@
   import { useCommon } from '@/hooks/core/useCommon'
   import { useTableHeight } from '@/hooks/core/useTableHeight'
   import { useResizeObserver, useWindowSize } from '@vueuse/core'
+  import type { ComponentExposed } from 'vue-component-type-helpers'
 
   defineOptions({ name: 'ArtTable' })
 
   const { width } = useWindowSize()
-  const elTableRef = ref<InstanceType<typeof ElTable> | null>(null)
+  const elTableRef = ref<ComponentExposed<typeof ElTable> | null>(null)
   const paginationRef = ref<HTMLElement>()
   const tableHeaderRef = ref<HTMLElement>()
   const tableStore = useTableStore()

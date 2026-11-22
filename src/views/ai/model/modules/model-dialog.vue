@@ -71,7 +71,7 @@
     modelType: 'CHAT',
     temperature: 0.7,
     maxTokens: 4096,
-    maxMessages: 20,
+    maxMessages: 40,
     supportMultimodal: 0,
     sortOrder: 0,
     isDefault: 0,
@@ -111,38 +111,34 @@
     return `当前已对接厂商：${platforms}`
   })
 
-  // 表单验证规则（对话模型才校验温度、Max Tokens、最大消息数）
-  const rules = computed((): FormRules => ({
+  // 表单验证规则（静态，对齐 client；对话专属字段未挂载时 ElForm 不会校验）
+  const rules: FormRules = {
     apiKeyId: [{ required: true, message: '请选择 API Key 配置', trigger: 'change' }],
     modelName: [{ required: true, message: '请输入模型名称', trigger: 'blur' }],
     model: [{ required: true, message: '请输入模型标识', trigger: 'blur' }],
     platform: [{ required: true, message: '请选择厂商平台', trigger: 'change' }],
     modelType: [{ required: true, message: '请选择模型类型', trigger: 'change' }],
-    ...(isChatModel.value
-      ? {
-          temperature: [
-            { required: true, message: '请输入温度', trigger: 'blur' },
-            {
-              validator: (_rule, value, callback) => {
-                if (value === undefined || value === null || value === '') {
-                  callback(new Error('请输入温度'))
-                  return
-                }
-                const num = Number(value)
-                if (Number.isNaN(num) || num < 0 || num > 1) {
-                  callback(new Error('温度范围为 0-1 的小数'))
-                  return
-                }
-                callback()
-              },
-              trigger: 'blur'
-            }
-          ],
-          maxTokens: [{ required: true, message: '请输入 Max Tokens', trigger: 'blur' }],
-          maxMessages: [{ required: true, message: '请输入最大消息数量', trigger: 'blur' }]
-        }
-      : {})
-  }))
+    temperature: [
+      { required: true, message: '请输入温度', trigger: 'blur' },
+      {
+        validator: (_rule, value, callback) => {
+          if (value === undefined || value === null || value === '') {
+            callback(new Error('请输入温度'))
+            return
+          }
+          const num = Number(value)
+          if (Number.isNaN(num) || num < 0 || num > 1) {
+            callback(new Error('温度范围为 0-1 的小数'))
+            return
+          }
+          callback()
+        },
+        trigger: 'blur'
+      }
+    ],
+    maxTokens: [{ required: true, message: '请输入 Max Tokens', trigger: 'blur' }],
+    maxMessages: [{ required: true, message: '请输入最大消息数量', trigger: 'blur' }]
+  }
 
   /** 对话模型专属表单项 */
   const chatConfigItems = [
@@ -152,19 +148,19 @@
         '控制输出随机性，取值 0-1 的小数。值越小越稳定，值越大越有创意'
       ),
       key: 'temperature',
-      type: 'input-number',
+      type: 'number',
       props: { min: 0, max: 1, step: 0.1, precision: 2, placeholder: '0-1 之间的小数' }
     },
     {
       label: createLabelTooltip('Max Tokens', '单条回复允许的最大 Token 数量，影响回复长度上限'),
       key: 'maxTokens',
-      type: 'input-number',
+      type: 'number',
       props: { min: 1, step: 1, placeholder: '如 4096' }
     },
     {
       label: createLabelTooltip('最大消息数', '上下文保留的最大消息数量，一问一答算一条'),
       key: 'maxMessages',
-      type: 'input-number',
+      type: 'number',
       props: { min: 1, step: 1, placeholder: '如 20' }
     },
     {
@@ -252,7 +248,7 @@
     {
       label: createLabelTooltip('排序', '数值越小越靠前，影响列表与下拉展示顺序'),
       key: 'sortOrder',
-      type: 'input-number',
+      type: 'number',
       props: { min: 0, step: 1, placeholder: '如 0' }
     },
     {
@@ -317,16 +313,13 @@
     { immediate: true }
   )
 
-  /** 切换模型类型时清除对话专属字段的校验状态 */
+  /** 切离对话类型时仅重置多模态，避免 clearValidate 搅乱整表校验态 */
   watch(
     () => formData.modelType,
     (modelType) => {
       if (modelType !== CHAT_MODEL_TYPE) {
         formData.supportMultimodal = 0
       }
-      nextTick(() => {
-        formRef.value?.clearValidate(['temperature', 'maxTokens', 'maxMessages'])
-      })
     }
   )
 

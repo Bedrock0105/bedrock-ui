@@ -1,6 +1,6 @@
 <!-- 全局 AI 客服浮窗：最近续聊 + 新对话 + 历史（可删） -->
 <template>
-  <div v-if="runtime?.enabled" class="ai-cs-widget">
+  <div v-if="runtime?.enabled" class="ai-cs-widget" :class="{ 'is-open': panelOpen }">
     <transition name="el-fade-in">
       <div v-if="panelOpen" class="ai-cs-panel">
         <div class="ai-cs-header">
@@ -312,9 +312,24 @@
 <style scoped lang="scss">
   .ai-cs-widget {
     position: fixed;
-    right: 28px;
+    right: 0;
     bottom: 28px;
     z-index: 3000;
+
+    .ai-cs-fab {
+      transform: translateX(50%);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover .ai-cs-fab,
+    &:focus-within .ai-cs-fab,
+    &.is-open .ai-cs-fab {
+      transform: translateX(0);
+    }
+
+    &.is-open .ai-cs-panel {
+      right: 28px;
+    }
   }
 
   .ai-cs-fab {

@@ -57,10 +57,11 @@ export function validateKnowledgeConfig(items: KnowledgeConfigItem[]): string | 
   return null
 }
 
-/** 构建角色/会话提交用的 chatOptions（工具 + MCP + 知识库） */
+/** 构建角色/会话提交用的 chatOptions（工具 + MCP + Skill + 知识库） */
 export function buildChatOptions(input: {
   tools?: string[]
   mcpIds?: string[]
+  skillIds?: string[]
   knowledgeItems?: KnowledgeConfigItem[]
   temperature?: number
   maxTokens?: number
@@ -73,6 +74,9 @@ export function buildChatOptions(input: {
   }
   if (input.mcpIds !== undefined) {
     options.mcpIds = input.mcpIds.filter(Boolean)
+  }
+  if (input.skillIds !== undefined) {
+    options.skillIds = input.skillIds.filter(Boolean)
   }
   if (input.temperature !== undefined) {
     options.temperature = input.temperature

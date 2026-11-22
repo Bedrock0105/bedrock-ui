@@ -131,7 +131,7 @@
     {
       label: 'SMTP端口',
       key: 'smtpPort',
-      type: 'input-number',
+      type: 'number',
       props: { min: 1, max: 65535, controlsPosition: 'right' }
     },
     {

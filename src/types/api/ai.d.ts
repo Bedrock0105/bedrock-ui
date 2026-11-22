@@ -554,6 +554,8 @@ declare namespace Api {
       tools?: string[]
       /** 关联 MCP 配置 id（bedrock_ai_mcp.id） */
       mcpIds?: string[]
+      /** 关联 Skill id（bedrock_ai_skill.id） */
+      skillIds?: string[]
       knowledgeParams?: AiKnowledgeParam[]
     }
 
@@ -823,5 +825,58 @@ declare namespace Api {
       keywords: string
       extraRequirements: string
     }
+  }
+
+  /** AI Skill 管理 */
+  namespace AiSkillManage {
+    /** 文件树节点（提交 / detail / parse 共用；提交不含 fileSuffix） */
+    interface AiSkillFileNode {
+      nodeType: 'FILE' | 'DIRECTORY'
+      name: string
+      isText?: number
+      content?: string
+      fileUrl?: string
+      fileSize?: number | null
+      sort?: number
+      children?: AiSkillFileNode[]
+      /** detail 可能带回，提交忽略 */
+      id?: string
+      parentId?: string
+      relativePath?: string
+      skillId?: string
+      /** 前端树 node-key，不提交 */
+      _key?: string
+    }
+
+    /** 列表项 */
+    interface AiSkillListItem {
+      id: string
+      label: string
+      name: string
+      description?: string
+      status: number
+      remark?: string
+    }
+
+    /** 提交 / 编辑表单 */
+    interface AiSkillFormData {
+      id?: string
+      label?: string
+      name?: string
+      description?: string
+      remark?: string
+      files: AiSkillFileNode[]
+    }
+
+    /** 详情（含文件树） */
+    interface AiSkillDetail extends AiSkillFormData {
+      id: string
+      status?: number
+    }
+
+    type AiSkillPage = Api.Common.PaginatedResponse<AiSkillListItem>
+    type AiSkillSearchPageParams = Partial<
+      Pick<AiSkillListItem, 'label' | 'name' | 'status'> & Api.Common.CommonSearchParams
+    >
   }
 }

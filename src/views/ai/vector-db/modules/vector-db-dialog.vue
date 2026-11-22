@@ -209,7 +209,7 @@
           {
             label: '端口',
             key: 'port',
-            type: 'input-number',
+            type: 'number',
             props: {
               min: 1,
               max: 65535,
@@ -279,7 +279,7 @@
                 '需与向量模型输出维度一致，留空则使用默认值 1536'
               ),
               key: 'embeddingDimension',
-              type: 'input-number',
+              type: 'number',
               props: { min: 1, step: 1, placeholder: '如 1536、1024' }
             }
           ]),

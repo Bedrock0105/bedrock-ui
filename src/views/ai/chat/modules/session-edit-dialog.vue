@@ -9,7 +9,7 @@
           v-model="formData.systemPrompt"
           type="textarea"
           :rows="5"
-          placeholder="请输入系统提示词"
+          placeholder="请输入系统提示词，定义 AI 的行为、语气、能力边界等"
         />
       </ElFormItem>
       <ElFormItem label="关联工具" prop="toolNames">
@@ -45,7 +45,36 @@
           <ElOption v-for="item in mcpOptions" :key="item.id" :label="item.name" :value="item.id" />
         </ElSelect>
       </ElFormItem>
-      <ElFormItem label="温度" prop="temperature">
+      <ElFormItem label="关联 Skill" prop="skillIds">
+        <ElSelect
+          v-model="formData.skillIds"
+          multiple
+          collapse-tags
+          collapse-tags-tooltip
+          placeholder="请选择已启用的 Skill"
+          clearable
+          filterable
+          class="w-full"
+        >
+          <ElOption
+            v-for="item in skillOptions"
+            :key="item.id"
+            :label="item.label || item.name"
+            :value="item.id"
+          />
+        </ElSelect>
+      </ElFormItem>
+      <ElFormItem prop="temperature">
+        <template #label>
+          <component
+            :is="
+              createLabelTooltip(
+                '温度',
+                '控制输出随机性，取值 0-1 的小数。值越小越稳定，值越大越有创意'
+              )
+            "
+          />
+        </template>
         <ElInputNumber
           v-model="formData.chatOptions!.temperature"
           :min="0"
@@ -55,7 +84,14 @@
           class="w-full"
         />
       </ElFormItem>
-      <ElFormItem label="最大 Token" prop="maxTokens">
+      <ElFormItem prop="maxTokens">
+        <template #label>
+          <component
+            :is="
+              createLabelTooltip('Max Tokens', '单条回复允许的最大 Token 数量，影响回复长度上限')
+            "
+          />
+        </template>
         <ElInputNumber
           v-model="formData.chatOptions!.maxTokens"
           :min="1"
@@ -63,7 +99,12 @@
           class="w-full"
         />
       </ElFormItem>
-      <ElFormItem label="最大消息数" prop="maxMessages">
+      <ElFormItem prop="maxMessages">
+        <template #label>
+          <component
+            :is="createLabelTooltip('最大消息数', '上下文保留的最大消息数量，一问一答算一条')"
+          />
+        </template>
         <ElInputNumber
           v-model="formData.chatOptions!.maxMessages"
           :min="1"
@@ -110,8 +151,10 @@
   import { fetchPutAiChatRecordEdit } from '@/api/ai/ai-chat'
   import { fetchGetAiToolOptions } from '@/api/ai/ai-tool'
   import { fetchGetAiMcpOptions } from '@/api/ai/ai-mcp'
+  import { fetchGetAiSkillOptions } from '@/api/ai/ai-skill'
   import { fetchGetAiKnowledgeSelectList } from '@/api/ai/ai-knowledge'
   import KnowledgeSelectDialog from '@/views/ai/knowledge/modules/knowledge-select-dialog.vue'
+  import { createLabelTooltip } from '@/utils/form'
   import {
     parseKnowledgeConfig,
     buildChatOptions,
@@ -131,6 +174,7 @@
   type SessionEditForm = Api.AiChat.AiChatRecordEditForm & {
     toolNames: string[]
     mcpIds: string[]
+    skillIds: string[]
     chatOptions: Api.AiChat.AiChatOptions
   }
 
@@ -145,6 +189,7 @@
   const formRef = ref<FormInstance>()
   const toolOptions = ref<Api.AiToolManage.AiToolOption[]>([])
   const mcpOptions = ref<Api.AiMcpManage.AiMcpListItem[]>([])
+  const skillOptions = ref<Api.AiSkillManage.AiSkillListItem[]>([])
   const knowledgeSelectVisible = ref(false)
   const knowledgeItems = ref<Api.AiKnowledgeManage.AiKnowledgeConfigItem[]>([])
   const formData = reactive<SessionEditForm>({
@@ -154,23 +199,30 @@
     chatOptions: {
       temperature: 0.7,
       maxTokens: 2048,
-      maxMessages: 10,
+      maxMessages: 40,
       tools: [],
-      mcpIds: []
+      mcpIds: [],
+      skillIds: []
     },
     toolNames: [],
-    mcpIds: []
+    mcpIds: [],
+    skillIds: []
   })
 
   const rules: FormRules = {
     title: [{ required: true, message: '请输入会话名称', trigger: 'blur' }]
   }
 
-  /** 加载工具与 MCP 下拉选项 */
+  /** 加载工具、MCP 与 Skill 下拉选项 */
   const loadToolOptions = async () => {
-    const [tools, mcps] = await Promise.all([fetchGetAiToolOptions(), fetchGetAiMcpOptions()])
+    const [tools, mcps, skills] = await Promise.all([
+      fetchGetAiToolOptions(),
+      fetchGetAiMcpOptions(),
+      fetchGetAiSkillOptions()
+    ])
     toolOptions.value = tools
     mcpOptions.value = mcps
+    skillOptions.value = skills
   }
 
   /** 同步外部会话数据到表单 */
@@ -190,10 +242,12 @@
         maxMessages: options.maxMessages ?? 10,
         tools: options.tools || [],
         mcpIds: options.mcpIds || [],
+        skillIds: options.skillIds || [],
         knowledgeParams: options.knowledgeParams || []
       },
       toolNames: options.tools || [],
-      mcpIds: options.mcpIds || []
+      mcpIds: options.mcpIds || [],
+      skillIds: options.skillIds || []
     })
   }
 
@@ -227,6 +281,7 @@
           base: formData.chatOptions,
           tools: formData.toolNames,
           mcpIds: formData.mcpIds,
+          skillIds: formData.skillIds,
           knowledgeItems: knowledgeItems.value
         })
       })

@@ -6,6 +6,47 @@
  */
 
 declare namespace Api {
+  /** 错误日志 */
+  namespace ErrorLogManage {
+    type ErrorLogPage = Api.Common.PaginatedResponse<ErrorLogListItem>
+
+    interface ErrorLogListItem {
+      id: string
+      /** 异常类名 */
+      exceptionName: string
+      /** 异常消息 */
+      exceptionMessage: string
+      serviceName: string
+      serverIp: string
+      env: string
+      remoteIp: string
+      requestUrl: string
+      requestType: string
+      createTime: string
+    }
+
+    type ErrorLogFormData = ErrorLogListItem & {
+      stackTrace: string
+      userAgent: string
+      tenantId: string
+    }
+
+    type ErrorLogSearchPageParams = Partial<
+      Pick<
+        ErrorLogListItem,
+        | 'exceptionName'
+        | 'exceptionMessage'
+        | 'serviceName'
+        | 'serverIp'
+        | 'remoteIp'
+        | 'requestUrl'
+        | 'requestType'
+        | 'env'
+      > & { startTime: string; endTime: string }
+    > &
+      Api.Common.CommonSearchParams
+  }
+
   namespace OperationManage {
     /** 分页列表 */
     type OperationConfigPage = Api.Common.PaginatedResponse<OssConfigListItem>

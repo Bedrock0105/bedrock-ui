@@ -18,6 +18,14 @@
       <ElFormItem label="角色名称" prop="roleName">
         <ElInput v-model="formData.roleName" placeholder="请输入角色名称，如编程助手" />
       </ElFormItem>
+      <ElFormItem label="角色设定" prop="systemPrompt">
+        <ElInput
+          v-model="formData.systemPrompt"
+          type="textarea"
+          :rows="6"
+          placeholder="请输入系统提示词，定义 AI 的角色行为、语气、能力边界等"
+        />
+      </ElFormItem>
       <ElFormItem label="角色描述" prop="remark">
         <ElInput
           v-model="formData.remark"
@@ -67,6 +75,24 @@
           <ElOption v-for="item in mcpOptions" :key="item.id" :label="item.name" :value="item.id" />
         </ElSelect>
       </ElFormItem>
+      <ElFormItem label="关联 Skill" prop="skillIds">
+        <ElSelect
+          v-model="formData.skillIds"
+          multiple
+          collapse-tags
+          collapse-tags-tooltip
+          placeholder="请选择已启用的 Skill"
+          clearable
+          filterable
+        >
+          <ElOption
+            v-for="item in skillOptions"
+            :key="item.id"
+            :label="item.label || item.name"
+            :value="item.id"
+          />
+        </ElSelect>
+      </ElFormItem>
       <!-- 关联知识库：支持多选，每个知识库需配置相似度与 TopK -->
       <ElFormItem label="关联知识库">
         <div class="w-full">
@@ -87,14 +113,6 @@
           </div>
           <div v-else class="mt-1 text-xs text-g-500">未选择知识库，可多选并分别配置检索参数</div>
         </div>
-      </ElFormItem>
-      <ElFormItem label="角色设定" prop="systemPrompt">
-        <ElInput
-          v-model="formData.systemPrompt"
-          type="textarea"
-          :rows="6"
-          placeholder="请输入系统提示词，定义 AI 的角色行为、语气、能力边界等"
-        />
       </ElFormItem>
     </ElForm>
     <template #footer>
@@ -121,6 +139,7 @@
   import { fetchGetAiModelSelectList } from '@/api/ai/ai-model'
   import { fetchGetAiToolOptions } from '@/api/ai/ai-tool'
   import { fetchGetAiMcpOptions } from '@/api/ai/ai-mcp'
+  import { fetchGetAiSkillOptions } from '@/api/ai/ai-skill'
   import { fetchGetAiKnowledgeSelectList } from '@/api/ai/ai-knowledge'
   import KnowledgeSelectDialog from '@/views/ai/knowledge/modules/knowledge-select-dialog.vue'
   import {
@@ -144,6 +163,7 @@
     uploadRoleAvatar: UploadUserFile[]
     toolNames: string[]
     mcpIds: string[]
+    skillIds: string[]
   }
 
   const initFormDataParam: AiRoleFormData = markRaw({
@@ -153,9 +173,10 @@
     remark: '',
     systemPrompt: '',
     modelId: '',
-    chatOptions: { tools: [], mcpIds: [] },
+    chatOptions: { tools: [], mcpIds: [], skillIds: [] },
     toolNames: [],
     mcpIds: [],
+    skillIds: [],
     uploadRoleAvatar: []
   })
 
@@ -167,6 +188,9 @@
 
   /** 可用 MCP 选项 */
   const mcpOptions = ref<Api.AiMcpManage.AiMcpListItem[]>([])
+
+  /** 可用 Skill 选项 */
+  const skillOptions = ref<Api.AiSkillManage.AiSkillListItem[]>([])
 
   /** 知识库选择弹窗显隐 */
   const knowledgeSelectVisible = ref(false)
@@ -199,20 +223,22 @@
   }
 
   /**
-   * 加载可用模型、工具与 MCP 列表
+   * 加载可用模型、工具、MCP 与 Skill 列表
    */
   const loadOptions = async () => {
-    const [models, tools, mcps] = await Promise.all([
+    const [models, tools, mcps, skills] = await Promise.all([
       fetchGetAiModelSelectList({
         status: 1,
         modelType: 'CHAT'
       }),
       fetchGetAiToolOptions(),
-      fetchGetAiMcpOptions()
+      fetchGetAiMcpOptions(),
+      fetchGetAiSkillOptions()
     ])
     modelOptions.value = models
     toolOptions.value = tools
     mcpOptions.value = mcps
+    skillOptions.value = skills
   }
 
   /**
@@ -235,6 +261,7 @@
         ...res,
         toolNames: res.chatOptions?.tools || [],
         mcpIds: res.chatOptions?.mcpIds || [],
+        skillIds: res.chatOptions?.skillIds || [],
         uploadRoleAvatar: res.roleAvatar
           ? [{ uid: res.id || '-1', url: res.roleAvatar, name: 'avatar', status: 'success' }]
           : []
@@ -288,6 +315,7 @@
           chatOptions: buildChatOptions({
             tools: formData.toolNames,
             mcpIds: formData.mcpIds,
+            skillIds: formData.skillIds,
             knowledgeItems: knowledgeItems.value
           })
         }

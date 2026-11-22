@@ -6,6 +6,197 @@
  */
 
 declare namespace Api {
+  /** 缓存管理 */
+  namespace CacheManage {
+    /** 可清理缓存项 */
+    interface CacheItem {
+      /** 缓存名称（cacheName） */
+      cacheName: string
+      /** 中文说明 */
+      remark: string
+    }
+  }
+
+  /**
+   * 主机 / JVM 内存汇总监控（来自 EventBus 上报，非 DB）
+   */
+  namespace HostMetricManage {
+    /** 主机列表行：ip 为汇总键 */
+    interface HostRow {
+      ip: string
+      metric: HostMetric
+    }
+
+    /** JVM 列表行：key 一般为 appName@ip:port */
+    interface JvmRow {
+      key: string
+      metric: JvmMetric
+    }
+
+    interface HostMetric {
+      ip?: string
+      hostName?: string
+      collectTime?: number
+      hardware?: HardwareMetric
+      os?: OsMetric
+      cpu?: CpuMetric
+      memory?: MemoryMetric
+      disks?: DiskMetric[]
+      diskIos?: DiskIoMetric[]
+      networks?: NetworkMetric[]
+      sensor?: SensorMetric
+    }
+
+    interface JvmMetric {
+      ip?: string
+      port?: number
+      address?: string
+      appName?: string
+      collectTime?: number
+      vmName?: string
+      vmVersion?: string
+      vmVendor?: string
+      javaVersion?: string
+      startTimeMs?: number
+      userDir?: string
+      javaHome?: string
+      pid?: number
+      userName?: string
+      uptimeMs?: number
+      inputArgs?: string[]
+      heap?: HeapMetric
+      nonHeap?: HeapMetric
+      memoryPools?: MemoryPoolMetric[]
+      classLoading?: ClassLoadingMetric
+      compilation?: CompilationMetric
+      bufferPools?: BufferPoolMetric[]
+      threadLive?: number
+      threadDaemon?: number
+      threadPeak?: number
+      threadTotalStarted?: number
+      processCpu?: number
+      gcList?: GcMetric[]
+    }
+
+    interface HardwareMetric {
+      manufacturer?: string
+      model?: string
+      serialNumber?: string
+    }
+
+    interface DiskIoMetric {
+      name?: string
+      model?: string
+      serial?: string
+      size?: number
+      readBytes?: number
+      writeBytes?: number
+      transferTimeMs?: number
+      readBytesPerSec?: number
+      writeBytesPerSec?: number
+    }
+
+    interface MemoryPoolMetric {
+      name?: string
+      used?: number
+      committed?: number
+      max?: number
+    }
+
+    interface ClassLoadingMetric {
+      loadedClassCount?: number
+      unloadedClassCount?: number
+      totalLoadedClassCount?: number
+    }
+
+    interface CompilationMetric {
+      name?: string
+      totalCompilationTimeMs?: number
+    }
+
+    interface BufferPoolMetric {
+      name?: string
+      count?: number
+      memoryUsed?: number
+      totalCapacity?: number
+    }
+
+    interface OsMetric {
+      manufacturer?: string
+      family?: string
+      version?: string
+      bitness?: number
+      bootTime?: number
+      uptime?: number
+    }
+
+    interface CpuMetric {
+      physicalCores?: number
+      logicalCores?: number
+      name?: string
+      vendor?: string
+      systemUsage?: number
+      load1?: number | null
+      load5?: number | null
+      load15?: number | null
+      perCoreUsage?: number[]
+    }
+
+    interface MemoryMetric {
+      total?: number
+      available?: number
+      used?: number
+      swapTotal?: number
+      swapUsed?: number
+      swapAvailable?: number
+    }
+
+    interface DiskMetric {
+      name?: string
+      mount?: string
+      type?: string
+      total?: number
+      usable?: number
+      used?: number
+    }
+
+    interface NetworkMetric {
+      name?: string
+      displayName?: string
+      mac?: string
+      ipv4?: string[]
+      ipv6?: string[]
+      bytesRecv?: number
+      bytesSent?: number
+      packetsRecv?: number
+      packetsSent?: number
+      speed?: number
+      inErrors?: number
+      outErrors?: number
+      inDrops?: number
+      /** 出站丢包或冲突数（平台差异） */
+      outDrops?: number
+    }
+
+    interface SensorMetric {
+      cpuTemperature?: number | null
+      fanSpeeds?: number[]
+      cpuVoltage?: number | null
+    }
+
+    interface HeapMetric {
+      used?: number
+      committed?: number
+      max?: number
+    }
+
+    interface GcMetric {
+      name?: string
+      collectionCount?: number
+      collectionTimeMs?: number
+    }
+  }
+
   namespace UserOnLineManage {
     /** 在线用户列表 */
     type UserOnLineList = Api.Common.PaginatedResponse<UserOnLineListItem>

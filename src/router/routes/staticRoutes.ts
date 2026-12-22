@@ -43,6 +43,13 @@ export const staticRoutes: AppRouteRecordRaw[] = [
     meta: { title: 'menus.oauthLogin.title', isHideTab: true }
   },
   {
+    // 社交登录前端回调：IdP redirect-uri 指向此处，用 grant_type=social 换本地 token
+    path: '/auth/social/callback/:source',
+    name: 'SocialCallback',
+    component: () => import('@/views/auth/social/callback/index.vue'),
+    meta: { title: '社交登录回调', isHideTab: true }
+  },
+  {
     path: '/auth/oauth/confirm',
     name: 'OAuthConfirm',
     component: () => import('@/views/auth/oauth/confirm/index.vue'),

@@ -198,6 +198,65 @@
       formatter: (row: MeunListItem) => {
         const buttonStyle = { style: 'text-align: right' }
 
+        if (row.menuType === 1) {
+          return h('div', buttonStyle, [
+            h(ArtButtonTable, {
+              type: 'add',
+              auth: 'add',
+              onClick: () => handleAddAuth(row),
+              title: '新增菜单'
+            }),
+            h(ArtButtonTable, {
+              type: 'edit',
+              auth: 'edit',
+              title: '编辑目录',
+              onClick: () => handleEditAuth(row)
+            }),
+            h(ArtButtonTable, {
+              type: 'delete',
+              auth: 'delete',
+              title: '删除目录',
+              onClick: () => handleDeleteAuth(row)
+            })
+          ])
+        }
+        if (row.menuType === 2) {
+          return h('div', buttonStyle, [
+            h(ArtButtonTable, {
+              type: 'add',
+              auth: 'add',
+              onClick: () => handleAddAuth(row),
+              title: '新增按钮'
+            }),
+            h(ArtButtonTable, {
+              type: 'edit',
+              auth: 'edit',
+              title: '编辑菜单',
+              onClick: () => handleEditAuth(row)
+            }),
+            h(ArtButtonTable, {
+              type: 'delete',
+              auth: 'delete',
+              title: '删除菜单',
+              onClick: () => handleDeleteAuth(row)
+            }),
+            h(ArtButtonMore, {
+              list: [
+                {
+                  key: 'permission-data',
+                  label: '数据权限',
+                  auth: 'permission-data'
+                },
+                {
+                  key: 'permission-api',
+                  label: '接口权限',
+                  auth: 'permission-api'
+                }
+              ],
+              onClick: (item: ButtonMoreItem) => buttonMoreClick(item, row)
+            })
+          ])
+        }
         if (row.menuType === 3) {
           return h('div', buttonStyle, [
             h(ArtButtonTable, {
@@ -210,48 +269,23 @@
               type: 'delete',
               auth: 'delete',
               title: '删除权限',
-              onClick: () => handleDeleteAuth(row.id)
+              onClick: () => handleDeleteAuth(row)
             })
           ])
         }
         return h('div', buttonStyle, [
-          row.menuType !== 3
-            ? h(ArtButtonTable, {
-                type: 'add',
-                auth: 'add',
-                onClick: () => handleAddAuth(row),
-                title: '新增权限'
-              })
-            : null,
           h(ArtButtonTable, {
             type: 'edit',
             auth: 'edit',
-            title: '编辑权限',
-            onClick: () => handleEditMenu(row)
+            title: '编辑菜单',
+            onClick: () => handleEditAuth(row)
           }),
           h(ArtButtonTable, {
             type: 'delete',
             auth: 'delete',
-            title: '删除权限',
-            onClick: () => handleDeleteMenu(row.id)
-          }),
-          row.menuType === 2
-            ? h(ArtButtonMore, {
-                list: [
-                  {
-                    key: 'permission-data',
-                    label: '数据权限',
-                    auth: 'permission-data'
-                  },
-                  {
-                    key: 'permission-api',
-                    label: '接口权限',
-                    auth: 'permission-api'
-                  }
-                ],
-                onClick: (item: ButtonMoreItem) => buttonMoreClick(item, row)
-              })
-            : null
+            title: '删除菜单',
+            onClick: () => handleDeleteAuth(row)
+          })
         ])
       }
     })
@@ -367,21 +401,18 @@
 
   /**
    * 编辑菜单
-   * @param row 菜单行数据
-   */
-  const handleEditMenu = (row: MeunListItem): void => {
-    dialogType.value = row.menuType === 1 ? ['catalog'] : ['menu']
-    editData.value = row
-    parentId.value = row.parentId
-    dialogVisible.value = true
-  }
-
-  /**
-   * 编辑权限按钮
    * @param row 权限行数据
    */
   const handleEditAuth = (row: MeunListItem): void => {
-    dialogType.value = ['button']
+    if (row.menuType === 1) {
+      dialogType.value = ['catalog']
+    } else if (row.menuType === 2) {
+      dialogType.value = ['menu']
+    } else if (row.menuType === 3) {
+      dialogType.value = ['button']
+    } else if (row.menuType === 4) {
+      dialogType.value = ['externallinks']
+    }
     editData.value = row
     parentId.value = row.parentId
     dialogVisible.value = true
@@ -403,37 +434,22 @@
     await fetchPostMenuEnableStatus({ id, status })
     getMenuList()
   }
+
   /**
    * 删除菜单
    */
-  const handleDeleteMenu = async (id: string): Promise<void> => {
+  const handleDeleteAuth = async (row: MeunListItem): Promise<void> => {
     try {
-      await ElMessageBox.confirm('确定要删除该菜单吗？删除后无法恢复', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      })
-      await fetchPostMenuRemove(id)
-      ElMessage.success('删除成功')
-      getMenuList()
-    } catch (error) {
-      if (error !== 'cancel') {
-        ElMessage.error('删除失败')
-      }
-    }
-  }
-
-  /**
-   * 删除权限按钮
-   */
-  const handleDeleteAuth = async (id: string): Promise<void> => {
-    try {
-      await ElMessageBox.confirm('确定要删除该权限吗？删除后无法恢复', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      })
-      await fetchPostMenuRemove(id)
+      await ElMessageBox.confirm(
+        `确定要删除该${menuTypeDict.getLabel(row.menuType)}吗？删除后无法恢复`,
+        '提示',
+        {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }
+      )
+      await fetchPostMenuRemove(row.id)
       ElMessage.success('删除成功')
       getMenuList()
     } catch (error) {

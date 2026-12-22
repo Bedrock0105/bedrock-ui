@@ -50,12 +50,21 @@ declare namespace Api {
 
   /** 认证类型 */
   namespace Auth {
-    /** 登录参数 */
+    /** 登录参数（password 模式需 username/password；social 模式附加参数放 params） */
     interface LoginParams {
-      username: string
-      password: string
+      username?: string
+      password?: string
       grantType: string
+      params?: Record<string, string>
       scope: string
+    }
+
+    /** 社交登录平台（GET /oauth/social/providers） */
+    interface SocialProvider {
+      /** 平台标识，用于 /oauth/social/render/{source} */
+      source: string
+      /** Iconify 图标名（如 ri:github-fill）；非 Iconify 时前端回落默认图标 */
+      icon: string
     }
 
     /** 登录响应 */

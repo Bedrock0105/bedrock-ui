@@ -108,12 +108,15 @@
               </ElButton>
             </div>
 
-            <div class="mt-5 text-sm text-gray-600">
+            <!-- 第三方登录；成功后与密码登录一致，由回调页跳转 authorize -->
+            <SocialLoginButtons intent="oauth" :tenant-id="formData.tenantId" />
+
+            <!-- <div class="mt-5 text-sm text-gray-600">
               <span>{{ $t('login.noAccount') }}</span>
               <RouterLink class="text-theme" :to="{ name: 'Register' }">{{
                 $t('login.register')
               }}</RouterLink>
-            </div>
+            </div> -->
           </ElForm>
         </div>
       </div>
@@ -128,6 +131,7 @@
   import { useI18n } from 'vue-i18n'
   import { HttpError } from '@/utils/http/error'
   import { fetchLogin, getOAuthAuthorizeRedirectUrl } from '@/api/auth'
+  import SocialLoginButtons from '@/views/auth/modules/social-login-buttons.vue'
   import CryptoJS from 'crypto-js'
   import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
   import { useSettingStore } from '@/store/modules/setting'

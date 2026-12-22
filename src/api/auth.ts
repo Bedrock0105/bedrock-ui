@@ -2,7 +2,7 @@ import request from '@/utils/http'
 import { useUserStore } from '@/store/modules/user'
 
 /**
- * 登录
+ * 登录（password 等模式走 /oauth/token）
  * @param params 登录参数
  * @returns 登录响应
  */
@@ -18,6 +18,25 @@ export function fetchLogin(params: Api.Auth.LoginParams, tenantId: string) {
     // showErrorMessage: false // 不显示错误消息
   })
 }
+
+/**
+ * 已启用的社交登录平台列表（后端 SocialAuthEndpoint GET /oauth/social/providers）
+ */
+export function fetchSocialProviders() {
+  return request.get<Api.Auth.SocialProvider[]>({
+    url: '/bedrock-auth/oauth/social/providers',
+    showErrorMessage: false
+  })
+}
+
+/**
+ * 拼社交授权跳转地址：浏览器整页打开后由后端 302 到第三方授权页
+ * @param source 平台标识（如 gitee）
+ */
+export function getSocialRenderUrl(source: string) {
+  return `${import.meta.env.VITE_API_URL}/bedrock-auth/oauth/social/render/${encodeURIComponent(source)}`
+}
+
 /**
  * 退出登录接口
  * @returns 退出登录接口

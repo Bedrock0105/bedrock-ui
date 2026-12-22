@@ -101,6 +101,13 @@
               </ElButton>
             </div>
 
+            <!-- 第三方登录：回调页 /auth/social/callback/:source 用 grant_type=social 换 token -->
+            <SocialLoginButtons
+              intent="app"
+              :tenant-id="formData.tenantId"
+              :redirect="(route.query.redirect as string) || ''"
+            />
+
             <!-- <div class="mt-5 text-sm text-gray-600">
               <span>{{ $t('login.noAccount') }}</span>
               <RouterLink class="text-theme" :to="{ name: 'Register' }">{{
@@ -121,6 +128,7 @@
   import { useI18n } from 'vue-i18n'
   import { HttpError } from '@/utils/http/error'
   import { fetchLogin } from '@/api/auth'
+  import SocialLoginButtons from '@/views/auth/modules/social-login-buttons.vue'
   import CryptoJS from 'crypto-js'
   import { ElNotification, type FormInstance, type FormRules } from 'element-plus'
   import { useSettingStore } from '@/store/modules/setting'

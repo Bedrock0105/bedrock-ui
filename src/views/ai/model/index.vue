@@ -7,7 +7,6 @@
     <ArtSearchBar
       v-model="searchForm"
       :items="formItems"
-      :showExpand="false"
       @reset="resetSearchParams"
       @search="handleSearch"
     />

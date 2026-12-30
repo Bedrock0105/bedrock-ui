@@ -5,6 +5,9 @@ import { fetchGetDictValue } from '@/api/system/dict'
 import { reactive } from 'vue'
 type DictListItem = Api.DictManage.DictListItem
 
+/** 字典项封存状态（仅字典使用，不进通用常量） */
+const DICT_STATUS_SEALED = 2
+
 interface DictStorageItem {
   id: string
   key: string
@@ -13,6 +16,7 @@ interface DictStorageItem {
   value: string
   parentId: string
   hasChildren: boolean
+  status: number
   tagType: 'primary' | 'success' | 'warning' | 'info' | 'danger' | '' | null
 }
 
@@ -40,9 +44,19 @@ interface Dict {
   ): 'primary' | 'success' | 'warning' | 'info' | 'danger'
 
   /**
-   * 获取所有字典
+   * 获取所有非禁用字典（启用 + 封存），用于查询条件与回显
    */
   getAll(): DictStorageItem[]
+
+  /**
+   * 获取可选字典（排除封存），用于新增/编辑表单
+   */
+  getSelectable(): DictStorageItem[]
+
+  /**
+   * 表单选项：排除封存；若当前值（单值或数组）已含封存项则一并返回，避免编辑回显空白
+   */
+  getFormOptions(currentValue?: string | number | Array<string | number> | null): DictStorageItem[]
 }
 /**
  * 字典存储结构
@@ -84,6 +98,36 @@ function createDict(): Dict {
     },
     getAll(): DictStorageItem[] {
       return this.dictStorageItem
+    },
+    getSelectable(): DictStorageItem[] {
+      return this.dictStorageItem.filter((item) => item.status !== DICT_STATUS_SEALED)
+    },
+    getFormOptions(
+      currentValue?: string | number | Array<string | number> | null
+    ): DictStorageItem[] {
+      const selectable = this.getSelectable()
+      if (currentValue === null || currentValue === undefined || currentValue === '') {
+        return selectable
+      }
+      const values = (Array.isArray(currentValue) ? currentValue : [currentValue])
+        .filter((v) => v !== null && v !== undefined && v !== '')
+        .map((v) => v.toString())
+      if (values.length === 0) {
+        return selectable
+      }
+      const result = [...selectable]
+      const selected = new Set(selectable.map((item) => item.value))
+      for (const valueStr of values) {
+        if (selected.has(valueStr)) {
+          continue
+        }
+        const sealed = this.dictStorageItem.find((item) => item.value === valueStr)
+        if (sealed) {
+          result.push(sealed)
+          selected.add(valueStr)
+        }
+      }
+      return result
     }
   }
 }
@@ -117,6 +161,7 @@ function createDictService() {
             value: item.dictValue,
             parentId: item.parentId,
             tagType: item.tagType,
+            status: item.status,
             hasChildren: item.hasChildren
           }
         })

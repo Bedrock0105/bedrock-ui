@@ -266,7 +266,7 @@
   )
 
   const transportOptions = computed(() =>
-    transportDict.getAll().map((item) => ({
+    transportDict.getFormOptions(formData.type).map((item) => ({
       ...item,
       desc: TRANSPORT_DESC[item.value] || ''
     }))

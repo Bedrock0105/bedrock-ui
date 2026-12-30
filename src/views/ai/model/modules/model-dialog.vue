@@ -214,7 +214,7 @@
       key: 'platform',
       type: 'select',
       props: {
-        options: platformDict.getAll(),
+        options: platformDict.getFormOptions(formData.platform),
         placeholder: '请选择 AI 厂商平台'
       }
     },
@@ -223,7 +223,7 @@
       key: 'modelType',
       type: 'select',
       props: {
-        options: modelTypeDict.getAll(),
+        options: modelTypeDict.getFormOptions(formData.modelType),
         placeholder: '请选择模型类型：对话、图片、文字转语音、向量',
         disabled: dialogType.value === 'edit'
       }

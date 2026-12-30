@@ -54,7 +54,7 @@
           <ElFormItem label="性别" prop="sex">
             <ElSelect v-model="formData.sex">
               <ElOption
-                v-for="value in sexDict.getAll()"
+                v-for="value in sexDict.getFormOptions(formData.sex)"
                 :key="value.key"
                 :label="value.label"
                 :value="value.value"

@@ -7,7 +7,7 @@
     <ElFormItem label="字数区间" required>
       <ElSelect v-model="model.wordRange" class="w-full" placeholder="选择字数区间">
         <ElOption
-          v-for="item in wordRangeDict.getAll()"
+          v-for="item in wordRangeDict.getFormOptions(model.wordRange)"
           :key="item.value"
           :label="item.label"
           :value="item.value"
@@ -19,7 +19,7 @@
       <ElFormItem label="文体" required>
         <ElSelect v-model="model.genre" class="w-full" placeholder="选择文体">
           <ElOption
-            v-for="item in genreDict.getAll()"
+            v-for="item in genreDict.getFormOptions(model.genre)"
             :key="item.value"
             :label="item.label"
             :value="item.value"
@@ -29,7 +29,7 @@
       <ElFormItem label="语气" required>
         <ElSelect v-model="model.tone" class="w-full" placeholder="选择语气">
           <ElOption
-            v-for="item in toneDict.getAll()"
+            v-for="item in toneDict.getFormOptions(model.tone)"
             :key="item.value"
             :label="item.label"
             :value="item.value"
@@ -42,7 +42,7 @@
       <ElFormItem label="语言" required>
         <ElSelect v-model="model.language" class="w-full" placeholder="选择语言">
           <ElOption
-            v-for="item in langDict.getAll()"
+            v-for="item in langDict.getFormOptions(model.language)"
             :key="item.value"
             :label="item.label"
             :value="item.value"
@@ -52,7 +52,7 @@
       <ElFormItem label="格式" required>
         <ElSelect v-model="model.format" class="w-full" placeholder="选择格式">
           <ElOption
-            v-for="item in formatDict.getAll()"
+            v-for="item in formatDict.getFormOptions(model.format)"
             :key="item.value"
             :label="item.label"
             :value="item.value"
@@ -99,30 +99,30 @@
   const langDict = useDict('aiArticleLang')
   const formatDict = useDict('aiArticleFormat')
 
-  /** 字典异步加载完成后，为空的必填项补第一项默认值 */
+  /** 字典异步加载完成后，为空的必填项补第一项可选默认值（排除封存） */
   watch(
     () => [
-      wordRangeDict.getAll().length,
-      genreDict.getAll().length,
-      toneDict.getAll().length,
-      langDict.getAll().length,
-      formatDict.getAll().length
+      wordRangeDict.getSelectable().length,
+      genreDict.getSelectable().length,
+      toneDict.getSelectable().length,
+      langDict.getSelectable().length,
+      formatDict.getSelectable().length
     ],
     () => {
-      if (!model.value.wordRange && wordRangeDict.getAll()[0]) {
-        model.value.wordRange = wordRangeDict.getAll()[0].value
+      if (!model.value.wordRange && wordRangeDict.getSelectable()[0]) {
+        model.value.wordRange = wordRangeDict.getSelectable()[0].value
       }
-      if (!model.value.genre && genreDict.getAll()[0]) {
-        model.value.genre = genreDict.getAll()[0].value
+      if (!model.value.genre && genreDict.getSelectable()[0]) {
+        model.value.genre = genreDict.getSelectable()[0].value
       }
-      if (!model.value.tone && toneDict.getAll()[0]) {
-        model.value.tone = toneDict.getAll()[0].value
+      if (!model.value.tone && toneDict.getSelectable()[0]) {
+        model.value.tone = toneDict.getSelectable()[0].value
       }
-      if (!model.value.language && langDict.getAll()[0]) {
-        model.value.language = langDict.getAll()[0].value
+      if (!model.value.language && langDict.getSelectable()[0]) {
+        model.value.language = langDict.getSelectable()[0].value
       }
-      if (!model.value.format && formatDict.getAll()[0]) {
-        model.value.format = formatDict.getAll()[0].value
+      if (!model.value.format && formatDict.getSelectable()[0]) {
+        model.value.format = formatDict.getSelectable()[0].value
       }
     },
     { immediate: true }

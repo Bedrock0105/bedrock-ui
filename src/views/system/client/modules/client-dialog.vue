@@ -106,7 +106,7 @@
       span: 24,
       type: 'checkboxgroup',
       props: {
-        options: authorizedGrantTypesDict.getAll(),
+        options: authorizedGrantTypesDict.getFormOptions(formData.authorizedGrantTypesList),
         placeholder: '请选择授权类型'
       }
     },

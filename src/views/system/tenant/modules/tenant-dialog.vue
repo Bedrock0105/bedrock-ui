@@ -206,7 +206,7 @@
       key: 'industry',
       type: 'select',
       props: {
-        options: tenantIndustryDict.getAll(),
+        options: tenantIndustryDict.getFormOptions(formData.industry),
         placeholder: '请选择所属行业'
       }
     },

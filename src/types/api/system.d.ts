@@ -954,7 +954,7 @@ declare namespace Api {
       sort: number
 
       /**
-       * 是否启用：1=启用（可使用），0=禁用（不可使用）
+       * 状态：1=启用（可选可回显），2=封存（不可选可回显），0=禁用（不可选不可回显）
        */
       status: number
 

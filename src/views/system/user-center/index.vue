@@ -65,7 +65,7 @@
               <ElFormItem label="性别" prop="sex" class="ml-5">
                 <ElSelect v-model="form.sex" placeholder="请选择性别" :disabled="!isEdit">
                   <ElOption
-                    v-for="item in sexDict.getAll()"
+                    v-for="item in sexDict.getFormOptions(form.sex)"
                     :key="item.key"
                     :label="item.label"
                     :value="item.value"

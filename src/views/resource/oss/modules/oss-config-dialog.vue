@@ -112,7 +112,7 @@
       key: 'serviceProvider',
       type: 'select',
       props: {
-        options: serviceProviderDict.getAll(),
+        options: serviceProviderDict.getFormOptions(formData.serviceProvider),
         placeholder: '请选择OSS服务商'
       }
     },

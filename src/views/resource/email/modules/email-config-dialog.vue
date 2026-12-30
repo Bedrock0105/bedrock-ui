@@ -112,7 +112,7 @@
       key: 'serviceProvider',
       type: 'select',
       props: {
-        options: serviceProviderDict.getAll(),
+        options: serviceProviderDict.getFormOptions(formData.serviceProvider),
         placeholder: '请选择邮件服务商'
       }
     },
@@ -139,7 +139,7 @@
       key: 'encyType',
       type: 'select',
       props: {
-        options: encyTypeDict.getAll(),
+        options: encyTypeDict.getFormOptions(formData.encyType),
         placeholder: '请选择加密类型'
       }
     },
@@ -148,7 +148,7 @@
       key: 'accountAuth',
       type: 'select',
       props: {
-        options: accountAuthDict.getAll(),
+        options: accountAuthDict.getFormOptions(formData.accountAuth),
         placeholder: '请选择是否验证账户'
       }
     },

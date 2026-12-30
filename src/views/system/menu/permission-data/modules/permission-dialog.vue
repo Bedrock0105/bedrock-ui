@@ -25,7 +25,7 @@
           <ElFormItem label="数据范围" prop="scopeType">
             <ElSelect v-model="formData.scopeType">
               <ElOption
-                v-for="value in scopeType.getAll()"
+                v-for="value in scopeType.getFormOptions(formData.scopeType)"
                 :key="value.id"
                 :label="value.label"
                 :value="value.value"

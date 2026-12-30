@@ -27,7 +27,7 @@
           <ElFormItem label="请求方式" prop="method">
             <ElSelect v-model="formData.method">
               <ElOption
-                v-for="value in httpMethodDict.getAll()"
+                v-for="value in httpMethodDict.getFormOptions(formData.method)"
                 :key="value.id"
                 :label="value.label"
                 :value="value.value"

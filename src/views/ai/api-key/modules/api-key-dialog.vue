@@ -103,7 +103,7 @@
       key: 'platform',
       type: 'select',
       props: {
-        options: platformDict.getAll(),
+        options: platformDict.getFormOptions(formData.platform),
         placeholder: '请选择 AI 厂商平台'
       }
     },

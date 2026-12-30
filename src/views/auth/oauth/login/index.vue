@@ -125,7 +125,6 @@
 </template>
 
 <script setup lang="ts">
-  import AppConfig from '@/config'
   import { useUserStore } from '@/store/modules/user'
   import { getCssVar } from '@/utils/ui'
   import { useI18n } from 'vue-i18n'
@@ -154,7 +153,6 @@
   const isPassing = ref(false)
   const isClickPass = ref(false)
 
-  const systemName = AppConfig.systemInfo.name
   const formRef = ref<FormInstance>()
 
   type AccountKey = 'super' | 'admin' | 'user'
@@ -293,9 +291,6 @@
       userStore.setLoginStatus(true)
       userStore.setTenantID(formData.tenantId)
 
-      // 登录成功提示
-      showLoginSuccessNotice()
-
       // 整页跳转 authorize，通过 query 参数 Authorization 携带 token
       window.location.href = getOAuthAuthorizeRedirectUrl()
     } catch (error) {
@@ -314,19 +309,6 @@
   // 重置拖拽验证
   const resetDragVerify = () => {
     dragVerify.value.reset()
-  }
-
-  // 登录成功提示
-  const showLoginSuccessNotice = () => {
-    setTimeout(() => {
-      ElNotification({
-        title: t('login.success.title'),
-        type: 'success',
-        duration: 2500,
-        zIndex: 10000,
-        message: `${t('login.success.message')}, ${systemName}!`
-      })
-    }, 1000)
   }
 </script>
 

@@ -28,15 +28,18 @@
         @pagination:current-change="handleCurrentChange"
       >
         <template #status="slotScope">
-          <ElSwitch
+          <ElSelect
             v-model="slotScope.row.status"
-            :active-value="1"
-            :inactive-value="0"
-            inline-prompt
-            :active-text="statusDict.getLabel(1)"
-            :inactive-text="statusDict.getLabel(0)"
+            style="width: 100px"
             @change="handleStatusChange(slotScope.row.id, slotScope.row.status)"
-          />
+          >
+            <ElOption
+              v-for="item in dictItemStatusOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </ElSelect>
         </template>
       </ArtTable>
 
@@ -65,9 +68,12 @@
   import DictDialog from './modules/dict-dialog.vue'
   import DictDataDialog from './modules/dict-data-dialog.vue'
   import { useTable } from '@/hooks/core/useTable'
-  import { useDict } from '@/utils'
-  //字典相关
-  const statusDict = useDict('status')
+  /** 字典项三态（仅字典管理使用，不复用通用 status 字典） */
+  const dictItemStatusOptions = [
+    { label: '启用', value: 1 },
+    { label: '封存', value: 2 },
+    { label: '禁用', value: 0 }
+  ]
   /**
    * 组件配置
    */
@@ -152,8 +158,10 @@
         {
           prop: 'status',
           label: '状态',
+          width: 120,
           useSlot: true
         },
+        { prop: 'sort', width: 60, label: '排序' },
         { prop: 'remark', label: '备注' },
         {
           prop: 'operation',

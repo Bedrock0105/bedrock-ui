@@ -241,7 +241,7 @@
         key: 'vectorDbType',
         type: 'select',
         props: {
-          options: vectorDbTypeDict.getAll(),
+          options: vectorDbTypeDict.getFormOptions(formData.vectorDbType),
           placeholder: '请选择向量数据库类型'
         }
       },

@@ -100,7 +100,7 @@
       span: 12,
       type: 'select',
       props: {
-        options: deptCategoryDict.getAll(),
+        options: deptCategoryDict.getFormOptions(formData.category),
         placeholder: '请选择部门类型'
       }
     },

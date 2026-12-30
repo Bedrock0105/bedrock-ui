@@ -47,7 +47,7 @@
           <ElFormItem label="标签类型" prop="tagType">
             <ElSelect v-model="formData.tagType">
               <ElOption
-                v-for="value in dictTagTypeDict.getAll()"
+                v-for="value in dictTagTypeDict.getFormOptions(formData.tagType)"
                 :key="value.key"
                 :label="value.label"
                 :value="value.value"
@@ -58,8 +58,25 @@
       </ElRow>
       <ElRow :gutter="20">
         <ElCol :span="12">
-          <ElFormItem label="是否启用" prop="status">
-            <ElSwitch v-model="formData.status" :active-value="1" :inactive-value="0" />
+          <ElFormItem prop="status">
+            <template #label>
+              <component
+                :is="
+                  createLabelTooltip(
+                    '状态',
+                    '启用：新增可选，历史回显正常\n封存：新增不可选，历史回显仍显示标签\n禁用：新增不可选，历史回显也不翻译标签'
+                  )
+                "
+              />
+            </template>
+            <ElSelect v-model="formData.status" style="width: 100%">
+              <ElOption
+                v-for="item in dictItemStatusOptions"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              />
+            </ElSelect>
           </ElFormItem>
         </ElCol>
       </ElRow>
@@ -76,8 +93,15 @@
   import type { FormInstance, FormRules } from 'element-plus'
   import { fetchPostDictSubmit, fetchPostDictEdit, fetchGetDictDetail } from '@/api/system/dict'
   import { useDict } from '@/utils'
+  import { createLabelTooltip } from '@/utils/form'
   //字典相关
   const dictTagTypeDict = useDict('dictTagType')
+  /** 字典项三态（仅字典管理使用，不复用通用 status 字典） */
+  const dictItemStatusOptions = [
+    { label: '启用', value: 1 },
+    { label: '封存', value: 2 },
+    { label: '禁用', value: 0 }
+  ]
   /**
    * 类型声明
    */

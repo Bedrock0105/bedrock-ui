@@ -4,7 +4,11 @@
     <div class="shrink-0 px-4 pt-4 pb-3 border-b border-g-300">
       <div class="text-sm font-medium mb-3">分片策略</div>
       <ElRadioGroup v-model="localConfig.mode" class="slice-mode-group">
-        <ElRadio v-for="item in sliceModeDict.getAll()" :key="item.value" :value="item.value">
+        <ElRadio
+          v-for="item in sliceModeDict.getFormOptions(localConfig.mode)"
+          :key="item.value"
+          :value="item.value"
+        >
           <span class="inline-flex items-center gap-1">
             {{ item.label }}
             <ElTooltip

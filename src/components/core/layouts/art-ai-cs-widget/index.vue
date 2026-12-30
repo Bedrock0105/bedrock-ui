@@ -313,7 +313,7 @@
   .ai-cs-widget {
     position: fixed;
     right: 0;
-    bottom: 28px;
+    bottom: 250px;
     z-index: 3000;
 
     .ai-cs-fab {
